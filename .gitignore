@@ -1,0 +1,12 @@
+# Instruções locais para a IA (não vão para o repositório)
+CLAUDE.md
+
+# Dependências instaladas pelo npm (recriadas com "npm install")
+node_modules/
+
+# Build gerado (recriado com "npm run build")
+dist/
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
