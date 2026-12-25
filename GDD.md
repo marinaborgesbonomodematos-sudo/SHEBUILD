@@ -1,7 +1,7 @@
 # GAME DESIGN DOCUMENT (GDD)
 ## Projeto SHEBUILD — Sisters Build: Tech for Women
 
-**Versão:** 3.0  
+**Versão:** 3.1  
 **Data:** Dezembro de 2026  
 **Categoria:** Plataforma web interativa / Experiência educativa gamificada  
 **Tema:** Incentivo à participação feminina nas áreas STEM  
@@ -14,9 +14,9 @@
 
 O **SHEBUILD** é uma plataforma web interativa que incentiva a aproximação de meninas e mulheres com as áreas **STEM** (*Science, Technology, Engineering and Mathematics*), combinando exploração cronológica, narrativa histórica e desafios práticos.
 
-A experiência organiza **25 referências históricas femininas** em dois formatos complementares:
+A experiência organiza **24 referências históricas femininas** em dois formatos complementares:
 1. **12 Experiências Interativas (Mapa Principal):** jornadas jogáveis associadas a momentos-chave da história da ciência e da tecnologia, nas quais o usuário experimenta mecânicas inspiradas na área de atuação de cada personagem.
-2. **13 Cartões Colecionáveis (Acervo / SGBD Histórico):** registros biográficos e documentais desbloqueáveis armazenados em um repositório visual na interface (ícone de SGBD / baú de registros), preservando a amplitude histórica sem comprometer o escopo técnico de implementação.
+2. **12 Cartões Colecionáveis (Acervo / SGBD Histórico):** registros biográficos e documentais desbloqueáveis armazenados em um repositório visual na interface (ícone de SGBD / baú de registros), preservando a amplitude histórica sem comprometer o escopo técnico de implementação.
 
 ## 1.2. Objetivo principal
 
@@ -24,9 +24,9 @@ Incentivar o interesse, a curiosidade e o sentimento de pertencimento de mulhere
 
 ## 1.3. Objetivos específicos
 
-- Apresentar **25 trajetórias femininas** relevantes para o desenvolvimento científico e tecnológico mundial e brasileiro.
+- Apresentar **24 trajetórias femininas** relevantes para o desenvolvimento científico e tecnológico mundial e brasileiro.
 - Oferecer **12 atividades interativas** com mecânicas variadas e acessíveis, cobrindo Ciência, Tecnologia, Engenharia e Matemática.
-- Disponibilizar **13 cartões colecionáveis** em um sistema de acervo (Acervo / SGBD Histórico) desbloqueados conforme a exploração da plataforma.
+- Disponibilizar **12 cartões colecionáveis** em um sistema de acervo (Acervo / SGBD Histórico) desbloqueados conforme a exploração da plataforma.
 - Contextualizar historicamente cada personagem com rigor e responsabilidade documental.
 - Entregar uma aplicação web responsiva, modular e implantada em produção.
 
@@ -74,7 +74,7 @@ Porta de entrada da aplicação, responsável por comunicar a proposta em poucos
 - Identidade visual do **SHEBUILD** e contexto da competição *Sisters Build – Tech for Women*.
 - Ilustração/cena arquitetônica introduzindo a travessia pelas eras STEM.
 - Resumo visual em 3 passos (*Explore o Mapa → Conheça a História → Resolva o Desafio e Desbloqueie Registros*).
-- Botão principal de chamada para ação (**"Iniciar Exploração"**).
+- Botão principal de chamada para ação (**"Explorar o Mapa"**).
 
 ## 3.2. Mapa de Exploração (12 Personagens Jogáveis)
 
@@ -85,14 +85,12 @@ Cada marcador exibe:
 - Ícone da área STEM correspondente.
 - Indicador de estado: *Não visitado*, *Biografia lida* ou *Desafio concluído*.
 
-## 3.3. Acervo Histórico / SGBD Colecionável (13 Cartões)
+## 3.3. Acervo Histórico / SGBD Colecionável (12 Cartões)
 
 A partir da barra superior do mapa (HUD), o usuário acessa a qualquer momento o ícone do **Acervo / SGBD Histórico** (representado visualmente por um ícone estilizado de banco de dados / baú de registros).
 
-- **Composição:** abriga **13 cartões colecionáveis** dedicados a outras pioneiras fundamentais das áreas STEM.
-- **Mecânica de desbloqueio:**
-  - **3 cartões iniciais** já vêm desbloqueados desde o primeiro acesso para demonstrar o funcionamento do acervo.
-  - Os **10 cartões restantes** são desbloqueados automaticamente conforme o usuário conclui desafios no mapa principal (1 cartão desbloqueado por desafio concluído, com pacote final ao completar os 12 desafios) ou encontra pontos de inspeção no mapa.
+- **Composição:** abriga **12 cartões colecionáveis** dedicados a outras pioneiras fundamentais das áreas STEM.
+- **Mecânica de desbloqueio:** cada desafio concluído no mapa principal desbloqueia automaticamente 1 cartão (12 desafios → 12 cartões).
 - **Visualização do Cartão:** cada cartão apresenta retrato estilizado, período, área de atuação, resumo histórico contextualizado, principal contribuição e tag de fonte histórica (*Registro Documentado* ou *Tradição Histórica*).
 
 ## 3.4. Fluxo de Acesso às Personagens Jogáveis
@@ -198,9 +196,9 @@ As 12 experiências abaixo foram selecionadas para garantir diversidade mecânic
 - **Formato:** 2D — experiência em duas etapas conectadas.
 
 
-# 5. ACERVO COLECIONÁVEL / SGBD HISTÓRICO (13 CARTÕES)
+# 5. ACERVO COLECIONÁVEL / SGBD HISTÓRICO (12 CARTÕES)
 
-As 13 personagens abaixo compõem o **Acervo / SGBD Histórico**, acessível pelo ícone de banco de dados na barra superior da aplicação. Cada entrada funciona como um registro estruturado colecionável com biografia contextualizada, área STEM, período e impacto histórico:
+As 12 personagens abaixo compõem o **Acervo / SGBD Histórico**, acessível pelo ícone de banco de dados na barra superior da aplicação. Cada entrada funciona como um registro estruturado colecionável com biografia contextualizada, área STEM, período e impacto histórico:
 
 | # | Personagem | Período | Área STEM | Síntese do Registro no SGBD |
 | :--- | :--- | :--- | :--- | :--- |
@@ -210,13 +208,12 @@ As 13 personagens abaixo compõem o **Acervo / SGBD Histórico**, acessível pel
 | **04** | **Maria Gaetana Agnesi** | 1718–1799 | Matemática e Filosofia | Autora de tratados fundamentais de cálculo e nomeada catedrática na Universidade de Bolonha. |
 | **05** | **Sophie Germain** | 1776–1831 | Matemática (Teoria dos Números) | Correspondeu-se sob pseudônimo masculino para contribuir com a teoria dos números e elasticidade. |
 | **06** | **Elizabeth Garrett Anderson** | 1836–1917 | Medicina e Cirurgia | Primeira cirurgiã moderna do Reino Unido, graduada na França e cofundadora de hospital liderado por mulheres. |
-| **07** | **Julia Lermontova** | 1846–1919 | Química | Química russa doutorada na Alemanha; refinou processos de separação dos metais do grupo da platina. |
-| **08** | **Rita Lobato Velho Lopes** | 1866–1954 | Medicina | Primeira mulher a concluir o curso de Medicina no Brasil (1887), após a Reforma Leôncio de Carvalho. |
-| **09** | **Bertha Lutz** | 1894–1976 | Zoologia e Ativismo Científico | Pesquisadora do Museu Nacional (RJ) e articuladora decisiva pelos direitos políticos e educacionais no Brasil. |
-| **10** | **Grace Hopper** | 1906–1992 | Engenharia de Software / Compiladores | Pioneira dos compiladores e das linguagens de programação legíveis, base para o COBOL. |
-| **11** | **Rosalind Franklin** | 1920–1958 | Biofísica e Cristalografia | Produziu a *Foto 51* por difração de raios X, chave para elucidar a estrutura helicoidal do DNA. |
-| **12** | **Radia Perlman** | 1951– | Redes de Computadores | Criadora do *Spanning Tree Protocol* (STP), essencial para evitar loops e estabilizar redes Ethernet. |
-| **13** | **Fei-Fei Li** | 1976– | Inteligência Artificial / Visão Computacional | Idealizadora do *ImageNet*, impulsionando o avanço moderno da visão computacional e IA. |
+| **07** | **Rita Lobato Velho Lopes** | 1866–1954 | Medicina | Primeira mulher a concluir o curso de Medicina no Brasil (1887), após a Reforma Leôncio de Carvalho. |
+| **08** | **Bertha Lutz** | 1894–1976 | Zoologia e Ativismo Científico | Pesquisadora do Museu Nacional (RJ) e articuladora decisiva pelos direitos políticos e educacionais no Brasil. |
+| **09** | **Grace Hopper** | 1906–1992 | Engenharia de Software / Compiladores | Pioneira dos compiladores e das linguagens de programação legíveis, base para o COBOL. |
+| **10** | **Rosalind Franklin** | 1920–1958 | Biofísica e Cristalografia | Produziu a *Foto 51* por difração de raios X, chave para elucidar a estrutura helicoidal do DNA. |
+| **11** | **Radia Perlman** | 1951– | Redes de Computadores | Criadora do *Spanning Tree Protocol* (STP), essencial para evitar loops e estabilizar redes Ethernet. |
+| **12** | **Fei-Fei Li** | 1976– | Inteligência Artificial / Visão Computacional | Idealizadora do *ImageNet*, impulsionando o avanço moderno da visão computacional e IA. |
 
 
 # 6. PROGRESSÃO, NAVEGAÇÃO E ESTADO DO USUÁRIO
@@ -231,7 +228,7 @@ As 13 personagens abaixo compõem o **Acervo / SGBD Histórico**, acessível pel
 - O progresso do usuário registra:
   - Personagens jogáveis visitadas (`0/12`).
   - Desafios concluídos (`0/12`).
-  - Cartões desbloqueados no Acervo / SGBD (`3/13` iniciais até `13/13` ao completar a jornada).
+  - Cartões desbloqueados no Acervo / SGBD (`0/12` no início até `12/12` ao completar a jornada).
 - O estado pode ser persistido localmente (`localStorage`) para uso imediato no navegador e sincronizado com a API REST / MySQL quando o back-end estiver ativo.
 
 
@@ -247,7 +244,7 @@ As 13 personagens abaixo compõem o **Acervo / SGBD Histórico**, acessível pel
 
 ## 7.2. Back-end e Banco de Dados
 - **API:** Node.js + Express (API REST).
-- **Banco de Dados:** MySQL (armazenando o catálogo das 25 personagens, metadados dos 13 cartões colecionáveis e registros de progresso).
+- **Banco de Dados:** MySQL (armazenando o catálogo das 24 personagens, metadados dos 12 cartões colecionáveis e registros de progresso).
 - **Infraestrutura:** VPS Ubuntu, Nginx (proxy reverso) e Docker.
 
 ## 7.3. Organização de pastas prevista
@@ -258,7 +255,7 @@ src/
 │   ├── Header/              # Barra superior + botão/badge do Acervo SGBD
 │   ├── CharacterCard/       # Cartão visual padronizado
 │   ├── BiographyDrawer/     # Apresentação histórica antes do desafio
-│   ├── CollectibleVault/    # Modal/tela do Acervo SGBD (13 cartões)
+│   ├── CollectibleVault/    # Modal/tela do Acervo SGBD (12 cartões)
 │   └── ChallengeShell/      # Moldura padrão (objetivo, dica ?, reiniciar)
 ├── pages/
 │   ├── Landing/
@@ -269,7 +266,7 @@ src/
 │   └── configs/             # Configurações específicas das 12 personagens
 ├── data/
 │   ├── playableCharacters.js    # As 12 personagens jogáveis
-│   └── collectibleCards.js      # Os 13 cartões do Acervo SGBD
+│   └── collectibleCards.js      # Os 12 cartões do Acervo SGBD
 ├── services/
 │   └── api.js
 └── styles/
@@ -278,7 +275,7 @@ src/
 
 # 8. CONTEÚDO HISTÓRICO E RESPONSABILIDADE
 
-- Todas as biografias (das 12 jogáveis e dos 13 cartões do SGBD) devem distinguir claramente **fatos documentados** de **tradições históricas ou atribuições debatidas** (ex.: Merit-Ptah, Agnodice, Novella d'Andrea e o astrolábio de Hipátia).
+- Todas as biografias (das 12 jogáveis e dos 12 cartões do SGBD) devem distinguir claramente **fatos documentados** de **tradições históricas ou atribuições debatidas** (ex.: Merit-Ptah, Agnodice, Novella d'Andrea e o astrolábio de Hipátia).
 - Contextos sensíveis (como exposição à radiação em Marie Curie, omissão de autoria em Lise Meitner e Rosalind Franklin, e segregação enfrentada por Katherine Johnson e Sônia Guimarães) devem ser apresentados com respeito educativo e precisão histórica.
 
 
@@ -286,7 +283,7 @@ src/
 
 O acompanhamento do desenvolvimento separa claramente conteúdo de código jogável:
 
-1. **Base de dados e catálogo:** 12 personagens jogáveis + 13 cartões colecionáveis estruturados em `data/`.
+1. **Base de dados e catálogo:** 12 personagens jogáveis + 12 cartões colecionáveis estruturados em `data/`.
 2. **Navegação e Acervo SGBD:** Landing Page, Mapa cronológico livre e interface do baú/SGBD funcional.
 3. **Implementação dos 4 arquétipos de desafio:** cobrindo as 12 atividades interativas.
 4. **Polimento e deploy:** testes de responsividade, integração com API/MySQL e publicação na VPS.
@@ -304,15 +301,34 @@ O acompanhamento do desenvolvimento separa claramente conteúdo de código jogá
 
 ### 1. Composição da Landing Page
 - **Hero principal:** Título **SHEBUILD**, subtítulo sobre a jornada feminina em STEM, cena arquitetônica isométrica inspirada em *Monument Valley* e botão primário **"Explorar o Mapa"**.
-- **Guia visual em 3 etapas:** *1. Escolha uma era → 2. Leia a trajetória → 3. Resolva o desafio e colete registros no SGBD*.
+  - A cena é uma torre/escadaria isométrica em SVG leve, dividida em 5 patamares sobrepostos; cada patamar usa a cor de destaque (`--era-accent`) de uma das 5 eras.
+- **Guia visual em 3 etapas:** *1. Explore o Mapa → 2. Conheça a História → 3. Resolva o Desafio e Desbloqueie Registros*.
+- **Faixa interativa "Explore as 5 Eras":** 5 cards horizontais (lado a lado no desktop), um por era. Ao passar o mouse sobre um card, o fundo da seção assume suavemente (`transition: background-color 0.4s ease`) a cor de fundo (`--era-bg`) daquela era.
 - **Rodapé institucional:** Créditos da competição *Sisters Build – Tech for Women* e acesso rápido ao mapa.
+
+### 1.1. Tipografia
+Uma única família por função, mantida em toda a aplicação (sem trocar fonte por era):
+- **Títulos:** Cinzel.
+- **Texto corrido:** Plus Jakarta Sans.
+- **Datas, coordenadas e contadores (Acervo/SGBD):** JetBrains Mono.
+
+### 1.2. Elementos visuais das eras na Landing
+| Período | Elemento geométrico (SVG/CSS) | Textura / Atmosfera | Sensação |
+| :--- | :--- | :--- | :--- |
+| **Antiguidade** | Escadaria em degraus + arco solar + linhas de astrolábio | Gradiente quente terracota com linhas finas douradas (papiro) | Monumental, solar e arquitetônico |
+| **Idade Média** | Arcos ogivais (estilo Bolonha) + moldura de iluminura | Fundo vinho-escuro com bordas duplas em pergaminho | Solene, acadêmico e manuscrito |
+| **Iluminismo** | Prisma triangular refratando um feixe de luz + pêndulo | Azul-prússia profundo com linhas de diagrama geométrico | Preciso, óptico e racional |
+| **Séc. XIX – Início XX** | Grade de cartão perfurado + anéis concêntricos atômicos | Verde-ardósia escuro com brilho fosforescente sutil | Experimental, mecânico e radioativo |
+| **Séc. XX – Hoje** | Órbita elíptica + ondas sísmicas em camadas horizontais | Azul-profundo de telemetria com grid técnico fino | Aeroespacial, analítico e contemporâneo |
+
+Os valores de cor (tokens CSS) de cada era serão implementados em `frontend/src/styles/eras.css`.
 
 ### 2. Apresentação Visual do Mapa de Exploração
 - **Arquitetura contínua em 5 alas cronológicas:** Antiguidade, Idade Média, Iluminismo/Idade Moderna, Século XIX–Início do XX e Contemporâneo, conectadas por escadarias e pontes isométricas.
 - **12 Totens Interativos:** posicionados ao longo das alas com estados visuais distintos (*Não visitado*, *Biografia lida*, *Concluído*).
 - **HUD Superior Minimalista:**
   - Contador de desafios concluídos (`X / 12`).
-  - **Botão / Badge do Acervo SGBD (`X / 13 cartões`):** ícone estilizado de cilindro de banco de dados / baú com indicador luminoso sempre que um novo cartão for desbloqueado.
+  - **Botão / Badge do Acervo SGBD (`X / 12 cartões`):** ícone estilizado de cilindro de banco de dados / baú com indicador luminoso sempre que um novo cartão for desbloqueado.
   - Filtro rápido por área (**S** · **T** · **E** · **M**).
 
 ### 3. Identidade Visual por Período Histórico
