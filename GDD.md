@@ -207,7 +207,7 @@ As 12 personagens abaixo compõem o **Acervo / SGBD Histórico**, acessível pel
 | **03** | **Margaret Cavendish** | 1623–1673 | Filosofia Natural | Publicou obras de filosofia natural em nome próprio na Inglaterra barroca, desafiando a exclusão acadêmica. |
 | **04** | **Maria Gaetana Agnesi** | 1718–1799 | Matemática e Filosofia | Autora de tratados fundamentais de cálculo e nomeada catedrática na Universidade de Bolonha. |
 | **05** | **Sophie Germain** | 1776–1831 | Matemática (Teoria dos Números) | Correspondeu-se sob pseudônimo masculino para contribuir com a teoria dos números e elasticidade. |
-| **06** | **Elizabeth Garrett Anderson** | 1836–1917 | Medicina e Cirurgia | Primeira cirurgiã moderna do Reino Unido, graduada na França e cofundadora de hospital liderado por mulheres. |
+| **06** | **Elizabeth Garrett Anderson** | 1836–1917 | Medicina e Cirurgia | Primeira mulher a obter qualificação formal para atuar como médica e cirurgiã na Grã-Bretanha; impulsionou estruturas de saúde lideradas por mulheres. |
 | **07** | **Rita Lobato Velho Lopes** | 1866–1954 | Medicina | Primeira mulher a concluir o curso de Medicina no Brasil (1887), após a Reforma Leôncio de Carvalho. |
 | **08** | **Bertha Lutz** | 1894–1976 | Zoologia e Ativismo Científico | Pesquisadora do Museu Nacional (RJ) e articuladora decisiva pelos direitos políticos e educacionais no Brasil. |
 | **09** | **Grace Hopper** | 1906–1992 | Engenharia de Software / Compiladores | Pioneira dos compiladores e das linguagens de programação legíveis, base para o COBOL. |
@@ -324,12 +324,33 @@ Uma única família por função, mantida em toda a aplicação (sem trocar font
 Os valores de cor (tokens CSS) de cada era serão implementados em `frontend/src/styles/eras.css`.
 
 ### 2. Apresentação Visual do Mapa de Exploração
-- **Arquitetura contínua em 5 alas cronológicas:** Antiguidade, Idade Média, Iluminismo/Idade Moderna, Século XIX–Início do XX e Contemporâneo, conectadas por escadarias e pontes isométricas.
-- **12 Totens Interativos:** posicionados ao longo das alas com estados visuais distintos (*Não visitado*, *Biografia lida*, *Concluído*).
+- **Técnica:** cena isométrica em SVG (mesma técnica da torre da landing). Three.js fica reservado para experiências específicas, como a de Hipátia.
+- **Arquitetura contínua em 5 alas cronológicas:** Antiguidade, Idade Média, Iluminismo/Idade Moderna, Século XIX–Início do XX e Contemporâneo, dispostas como uma **escadaria em zigue-zague subindo** (patamares deslocados em X e Y), ligadas por pontes/linhas conectivas.
+- **Barra de salto rápido por era:** no topo do mapa, leva diretamente à ala escolhida.
+- **12 Totens Interativos:** pedestal baixo com ícone SVG central, posicionados ao longo das alas. Estados visuais:
+  - *Não visitado:* contorno / apagado.
+  - *Biografia lida:* preenchimento parcial + anel incompleto.
+  - *Concluído:* sólido na cor da era + selo/check + ponte ativa.
+- **Clique no totem:** abre o `BiographyDrawer`, painel lateral deslizante sobre o mapa (o mapa continua visível); o botão interno abre o desafio.
 - **HUD Superior Minimalista:**
   - Contador de desafios concluídos (`X / 12`).
   - **Botão / Badge do Acervo SGBD (`X / 12 cartões`):** ícone estilizado de cilindro de banco de dados / baú com indicador luminoso sempre que um novo cartão for desbloqueado.
-  - Filtro rápido por área (**S** · **T** · **E** · **M**).
+  - Filtro rápido por área (**Todas** · **S** · **T** · **E** · **M**). Classificação das 12 jogáveis:
+
+    | Personagem | Áreas |
+    | :--- | :--- |
+    | Merit-Ptah | S |
+    | Agnodice | S |
+    | Hipátia de Alexandria | S, M |
+    | Bettisia Gozzadini | — (fora de STEM; aparece em "Todas") |
+    | Émilie du Châtelet | S, M |
+    | Laura Bassi | S |
+    | Ada Lovelace | T, M |
+    | Marie Curie | S |
+    | Lise Meitner | S |
+    | Katherine Johnson | M, E |
+    | Margaret Hamilton | T, E |
+    | Sônia Guimarães & Sylvia dos Anjos | S, E |
 
 ### 3. Identidade Visual por Período Histórico
 
