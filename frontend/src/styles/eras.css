@@ -1,0 +1,52 @@
+:root {
+  /* Base neutra da Landing (contraste alto para legibilidade) */
+  --bg-base: #12131a;
+  --text-primary: #f4f1ea;
+  --text-muted: #b8b5ad;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+}
+
+/* 1. Antiguidade (Merit-Ptah, Agnodice, Hipátia) */
+[data-era="antiquity"] {
+  --era-bg: #2a211b;
+  --era-surface: #3b2e25;
+  --era-accent: #e09f3e;      /* Dourado solar / papiro */
+  --era-secondary: #2b59c3;   /* Lápis-lazúli */
+  --era-glow: rgba(224, 159, 62, 0.22);
+}
+
+/* 2. Idade Média (Bettisia Gozzadini + cartas de Hildegarda e Novella) */
+[data-era="medieval"] {
+  --era-bg: #24171c;
+  --era-surface: #362028;
+  --era-accent: #c83e4d;      /* Carmesim de toga e selo */
+  --era-secondary: #d9c5a0;   /* Pergaminho envelhecido */
+  --era-glow: rgba(200, 62, 77, 0.22);
+}
+
+/* 3. Idade Moderna e Iluminismo (Émilie du Châtelet, Laura Bassi) */
+[data-era="enlightenment"] {
+  --era-bg: #16202e;
+  --era-surface: #203044;
+  --era-accent: #d4af37;      /* Latão de instrumentos */
+  --era-secondary: #7ebdc2;   /* Refração de prisma */
+  --era-glow: rgba(126, 189, 194, 0.20);
+}
+
+/* 4. Século XIX e Início do XX (Ada Lovelace, Marie Curie, Lise Meitner) */
+[data-era="industrial-atomic"] {
+  --era-bg: #17211e;
+  --era-surface: #22322d;
+  --era-accent: #52d681;      /* Verde fosforescente / rádio */
+  --era-secondary: #c98a4b;   /* Cobre e engrenagem */
+  --era-glow: rgba(82, 214, 129, 0.20);
+}
+
+/* 5. Século XX e Contemporâneo (Katherine Johnson, Margaret Hamilton, Sônia & Sylvia) */
+[data-era="contemporary"] {
+  --era-bg: #111b29;
+  --era-surface: #19293e;
+  --era-accent: #38bdf8;      /* Ciano orbital / telemetria */
+  --era-secondary: #f59e0b;   /* Âmbar de console Apollo */
+  --era-glow: rgba(56, 189, 248, 0.22);
+}
