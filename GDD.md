@@ -1,1021 +1,333 @@
 # GAME DESIGN DOCUMENT (GDD)
-## Projeto Sisters Build — Tech for Women
+## Projeto SHEBUILD — Sisters Build: Tech for Women
 
-**Versão:** 2.0  
+**Versão:** 3.0  
 **Data:** Dezembro de 2026  
 **Categoria:** Plataforma web interativa / Experiência educativa gamificada  
 **Tema:** Incentivo à participação feminina nas áreas STEM  
-**Desenvolvimento:** Individual
+**Desenvolvimento:** Individual  
 
----
 
 # 1. VISÃO GERAL DO PROJETO
 
 ## 1.1. Conceito
 
-O projeto consiste no desenvolvimento de uma plataforma web interativa que busca incentivar a aproximação de mulheres com as áreas STEM (Ciência, Tecnologia, Engenharia e Matemática), utilizando personagens históricas, exploração e atividades interativas.
+O **SHEBUILD** é uma plataforma web interativa que incentiva a aproximação de meninas e mulheres com as áreas **STEM** (*Science, Technology, Engineering and Mathematics*), combinando exploração cronológica, narrativa histórica e desafios práticos.
 
-A proposta é apresentar mulheres que contribuíram para o desenvolvimento científico e tecnológico em diferentes períodos históricos, permitindo que o público conheça suas trajetórias por meio de uma experiência que vai além da leitura de biografias.
-
-Em vez de funcionar apenas como uma página informativa, a plataforma pretende proporcionar uma experiência de exploração, na qual cada personagem está associada a um contexto histórico e a uma atividade interativa relacionada à sua área de atuação.
-
-A experiência combina conteúdo histórico, elementos de gamificação, exploração de ambientes e pequenos desafios.
+A experiência organiza **25 referências históricas femininas** em dois formatos complementares:
+1. **12 Experiências Interativas (Mapa Principal):** jornadas jogáveis associadas a momentos-chave da história da ciência e da tecnologia, nas quais o usuário experimenta mecânicas inspiradas na área de atuação de cada personagem.
+2. **13 Cartões Colecionáveis (Acervo / SGBD Histórico):** registros biográficos e documentais desbloqueáveis armazenados em um repositório visual na interface (ícone de SGBD / baú de registros), preservando a amplitude histórica sem comprometer o escopo técnico de implementação.
 
 ## 1.2. Objetivo principal
 
-Incentivar o interesse e o sentimento de pertencimento de mulheres nas áreas STEM por meio da apresentação de referências femininas históricas e da experimentação de atividades relacionadas ao conhecimento científico e tecnológico.
+Incentivar o interesse, a curiosidade e o sentimento de pertencimento de mulheres nas áreas STEM por meio do contato ativo com referências históricas e da experimentação lúdica de conceitos científicos e tecnológicos.
 
 ## 1.3. Objetivos específicos
 
-- Apresentar 25 personagens femininas que contribuíram para diferentes campos do conhecimento.
-- Contextualizar suas trajetórias e contribuições históricas.
-- Proporcionar atividades interativas relacionadas às áreas de atuação de cada personagem.
-- Estimular curiosidade, raciocínio lógico, resolução de problemas e exploração.
-- Demonstrar a diversidade de caminhos possíveis dentro das áreas STEM.
-- Desenvolver uma experiência acessível por meio de uma aplicação web.
+- Apresentar **25 trajetórias femininas** relevantes para o desenvolvimento científico e tecnológico mundial e brasileiro.
+- Oferecer **12 atividades interativas** com mecânicas variadas e acessíveis, cobrindo Ciência, Tecnologia, Engenharia e Matemática.
+- Disponibilizar **13 cartões colecionáveis** em um sistema de acervo (Acervo / SGBD Histórico) desbloqueados conforme a exploração da plataforma.
+- Contextualizar historicamente cada personagem com rigor e responsabilidade documental.
+- Entregar uma aplicação web responsiva, modular e implantada em produção.
 
 ## 1.4. Público-alvo
 
-Principalmente meninas e mulheres interessadas em conhecer melhor as áreas STEM, incluindo pessoas que ainda não possuem contato aprofundado com ciência, tecnologia, engenharia ou matemática.
+Meninas e mulheres interessadas em conhecer ou ingressar nas áreas STEM — incluindo iniciantes sem conhecimento prévio aprofundado em programação, engenharia ou ciências exatas — além de educadores e projetos de divulgação científica.
 
-A experiência também poderá ser utilizada em contextos educativos e de divulgação científica.
-
----
 
 # 2. DIREÇÃO CRIATIVA E REFERÊNCIAS
 
 ## 2.1. Referência principal
 
-A principal referência de experiência e linguagem visual é o jogo Monument Valley.
+A principal referência estética e espacial é o jogo **Monument Valley**, especialmente em:
 
-A inspiração está especialmente relacionada a:
+- Arquitetura estilizada, geométrica e visualmente marcante.
+- Exploração livre de espaços organizados como monumentos interconectados.
+- Uso expressivo de perspectiva, luz, sombra e cor para diferenciar períodos históricos.
+- Desafios baseados em observação, lógica e manipulação direta de elementos.
 
-- Ambientes estilizados e arquitetura visualmente marcante.
-- Exploração de espaços.
-- Perspectiva e composição.
-- Interação com elementos do cenário.
-- Desafios que estimulam observação e raciocínio.
-- Integração entre ambiente e conteúdo.
-
-A proposta não é reproduzir cenários ou elementos específicos do jogo de referência, mas utilizar princípios de apresentação visual e exploração como referência para o desenvolvimento de uma experiência própria.
+O projeto não reproduz cenários ou personagens da obra de referência, mas adapta seus princípios de composição visual e clareza espacial para a web.
 
 ## 2.2. Direção visual
 
-A identidade visual deverá equilibrar elementos históricos e uma apresentação contemporânea.
+A identidade visual equilibra referências históricas autênticas com uma interface contemporânea e limpa.
 
-Cada personagem possui referências visuais associadas à sua época, área de atuação e contexto histórico. Essas referências poderão orientar a composição dos ambientes, objetos, documentos, instrumentos e elementos de interface.
+Princípios visuais:
+- **Diferenciação por época:** cada período histórico possui paleta de cores, texturas e elementos arquitetônicos próprios.
+- **Legibilidade e foco:** interfaces de apoio minimalistas para que o texto histórico e as regras dos desafios sejam compreendidos rapidamente.
+- **Identidade de arquivo/sistema:** metáforas visuais de registros, esquemas técnicos e banco de dados histórico (SGBD) conectando o passado científico à computação contemporânea.
 
-A direção artística deverá considerar:
+## 2.3. Abordagem híbrida (2D e 3D)
 
-- Coerência histórica.
-- Identidade visual reconhecível.
-- Legibilidade das informações.
-- Consistência entre as diferentes experiências.
-- Diferenciação visual entre períodos históricos.
-- Uso de elementos gráficos que contribuam para a compreensão das atividades.
+A plataforma adota uma arquitetura visual híbrida para equilibrar impacto estético e viabilidade técnica:
 
-## 2.3. Abordagem dos ambientes
+- **3D / Isométrico estilizado (Three.js ou cena isométrica interativa):** aplicado ao mapa de exploração e às experiências em que perspectiva ou profundidade agregam à compreensão (como a rota de Hipátia).
+- **2D / Interface Interativa (React + CSS/SVG/Canvas):** aplicado às bancadas, tabuleiros, diagramas, consoles, cartões perfurados e ao sistema de Acervo/SGBD, garantindo precisão de clique, acessibilidade e leveza no navegador.
 
-A experiência utilizará uma abordagem híbrida, combinando ambientes e desafios bidimensionais e tridimensionais.
-
-A utilização de 3D não será obrigatória para todas as personagens. Cada atividade deverá utilizar a abordagem visual adequada à sua proposta.
-
-**2D:** poderá ser utilizado em atividades baseadas em documentos, tabuleiros, diagramas, conexões, organização de elementos e interfaces.
-
-**3D:** poderá ser utilizado em experiências que dependam de percepção espacial, exploração de ambientes, perspectiva, movimentação ou interação com objetos tridimensionais.
-
-A escolha será realizada individualmente, considerando a necessidade de cada atividade e a viabilidade de implementação.
-
----
 
 # 3. ESTRUTURA GERAL DA EXPERIÊNCIA
 
-## 3.1. Landing page
+## 3.1. Landing Page
 
-A página inicial será responsável por apresentar a plataforma e introduzir sua proposta.
+Porta de entrada da aplicação, responsável por comunicar a proposta em poucos segundos:
 
-Elementos previstos:
+- Identidade visual do **SHEBUILD** e contexto da competição *Sisters Build – Tech for Women*.
+- Ilustração/cena arquitetônica introduzindo a travessia pelas eras STEM.
+- Resumo visual em 3 passos (*Explore o Mapa → Conheça a História → Resolva o Desafio e Desbloqueie Registros*).
+- Botão principal de chamada para ação (**"Iniciar Exploração"**).
 
-- Apresentação visual do projeto.
-- Identidade e comunicação principal.
-- Breve introdução à experiência.
-- Botão para iniciar.
+## 3.2. Mapa de Exploração (12 Personagens Jogáveis)
 
-## 3.2. Mapa de exploração
+O mapa é o núcleo de navegação da experiência. Nele estão distribuídos **12 monumentos/totens interativos**, organizados cronologicamente da Antiguidade ao século XXI, mas com **navegação totalmente livre** (sem bloqueio linear obrigatório).
 
-O mapa será a principal interface de navegação da experiência.
+Cada marcador exibe:
+- Nome da personagem e período histórico.
+- Ícone da área STEM correspondente.
+- Indicador de estado: *Não visitado*, *Biografia lida* ou *Desafio concluído*.
 
-Nele estarão representadas as 25 personagens, organizadas de acordo com seus respectivos períodos históricos.
+## 3.3. Acervo Histórico / SGBD Colecionável (13 Cartões)
 
-Cada personagem terá uma identificação visual própria e poderá ser selecionada pelo usuário.
+A partir da barra superior do mapa (HUD), o usuário acessa a qualquer momento o ícone do **Acervo / SGBD Histórico** (representado visualmente por um ícone estilizado de banco de dados / baú de registros).
 
-O mapa deverá permitir a exploração dos diferentes períodos sem exigir que o usuário conclua todas as atividades de uma região para acessar outra.
+- **Composição:** abriga **13 cartões colecionáveis** dedicados a outras pioneiras fundamentais das áreas STEM.
+- **Mecânica de desbloqueio:**
+  - **3 cartões iniciais** já vêm desbloqueados desde o primeiro acesso para demonstrar o funcionamento do acervo.
+  - Os **10 cartões restantes** são desbloqueados automaticamente conforme o usuário conclui desafios no mapa principal (1 cartão desbloqueado por desafio concluído, com pacote final ao completar os 12 desafios) ou encontra pontos de inspeção no mapa.
+- **Visualização do Cartão:** cada cartão apresenta retrato estilizado, período, área de atuação, resumo histórico contextualizado, principal contribuição e tag de fonte histórica (*Registro Documentado* ou *Tradição Histórica*).
 
-## 3.3. Organização histórica
+## 3.4. Fluxo de Acesso às Personagens Jogáveis
 
-As personagens serão agrupadas cronologicamente, contemplando diferentes momentos da história, desde a Antiguidade até a contemporaneidade.
+Ao clicar em um dos 12 totens do mapa:
+1. **Apresentação Biográfica:** exibe nome, época, área de atuação, contexto histórico, principais contribuições e observações sobre fontes.
+2. **Atividade Interativa:** o usuário inicia o minigame correspondente à área da personagem.
+3. **Conclusão e Recompensa:** ao finalizar, recebe a síntese do conceito STEM praticado e a notificação de novo registro desbloqueado no **Acervo / SGBD**.
 
-A organização deverá permitir que o usuário compreenda a evolução histórica da participação feminina em diferentes áreas do conhecimento.
 
-A estrutura será cronológica, mas a navegação será livre.
+# 4. PERSONAGENS JOGÁVEIS E ATIVIDADES (12 EXPERIÊNCIAS)
 
-## 3.4. Acesso às personagens
+As 12 experiências abaixo foram selecionadas para garantir diversidade mecânica, cobertura equilibrada entre Ciência, Tecnologia, Engenharia e Matemática, e viabilidade de implementação.
 
-Ao selecionar uma personagem, o usuário terá acesso inicialmente a uma apresentação biográfica.
-
-Essa apresentação deverá conter:
-
-- Nome.
-- Período histórico.
-- Área de atuação.
-- Contextualização da trajetória.
-- Principais contribuições.
-- Informações relevantes para compreender o contexto da personagem.
-
-Após a apresentação, o usuário poderá acessar a atividade interativa correspondente.
-
-## 3.5. Atividades interativas
-
-Cada personagem estará associada a uma atividade baseada em sua área de atuação ou em elementos de sua trajetória.
-
-As atividades serão independentes, permitindo que o usuário escolha livremente a ordem de exploração.
-
-A complexidade será controlada para que os desafios sejam compreensíveis e executáveis dentro da proposta educativa da plataforma.
-
----
-
-# 4. PERSONAGENS E ATIVIDADES
-
-A plataforma contará com 25 entradas de personagens, incluindo uma experiência conjunta dedicada a Sônia Guimarães e Sylvia dos Anjos.
-
-As descrições abaixo preservam as propostas iniciais de pesquisa e desenvolvimento. Informações históricas e atividades ainda não validadas deverão passar por revisão antes da publicação.
-
-## 4.1. Merit-Ptah — aproximadamente 2700 a.C.
-
-**Área de atuação:** Medicina e cuidados terapêuticos.
-
-**Contexto histórico:**
-
-Associada ao Egito Antigo, Merit-Ptah aparece em relatos como uma das primeiras mulheres médicas conhecidas. Sua identificação histórica é controversa e deverá ser apresentada com a devida contextualização.
-
-**Direção visual:**
-- Linho cru.
-- Lápis-lazúli.
-- Papiro.
-- Amuletos.
-- Recipientes de alabastro.
-- Elementos relacionados ao Egito Antigo.
-
-**Atividade — Inventário sob pressão:**
-
-O usuário deverá preparar três fórmulas utilizando ingredientes minerais e vegetais apresentados em um papiro na bancada de experimentação.
-
-Cada fórmula terá uma composição e um tempo específico. O desafio envolve selecionar os ingredientes e respeitar as condições de preparo antes da chegada de um mensageiro à corte.
-
-**Formato previsto:** atividade de organização e combinação de elementos.
+## 4.1. Merit-Ptah — ~2700 a.C.
+- **Área:** Medicina e cuidados terapêuticos.
+- **Contexto histórico:** Associada ao Egito Antigo como uma das primeiras mulheres médicas conhecidas em relatos históricos. Sua identificação histórica é debatida e será contextualizada na biografia.
+- **Direção visual:** Linho cru, lápis-lazúli, papiro, amuletos *udjat* e recipientes de alabastro.
+- **Atividade — Inventário sob pressão:** Preparar três fórmulas minerais e vegetais sobre um papiro na bancada de experimentação, respeitando a proporção e o tempo de preparo antes da chegada do mensageiro da corte.
+- **Formato:** 2D — combinação e sequenciamento com temporizador leve (fase introdutória).
 
 ## 4.2. Agnodice — Antiguidade Grega
+- **Área:** Medicina, obstetrícia e anatomia.
+- **Contexto histórico:** Segundo tradição relatada por Higino, disfarçou-se com roupas masculinas para estudar anatomia e atender pacientes em Atenas, sendo defendida por mulheres diante do tribunal quando acusada por colegas.
+- **Direção visual:** Arquitetura grega, túnica dupla, pátio de estudos, tribunal a céu aberto e escalpelo oculto.
+- **Atividade — Troca de camada:**
+  - *Etapa 1:* Atravessar o pátio em grid 2D por turnos sem cruzar o campo de visão dos guardas e sem pisar nos próprios rastros recentes (inspirado na restrição espacial do jogo da cobrinha).
+  - *Etapa 2:* Montar a defesa no tribunal selecionando os depoimentos corretos das pacientes em balões de diálogo.
+- **Formato:** 2D — movimentação tática em grid + escolha narrativa.
+
+## 4.3. Hipátia de Alexandria — c. 370–415 d.C.
+- **Área:** Matemática, filosofia e astronomia.
+- **Contexto histórico:** Filósofa e professora no Museu de Alexandria, reconhecida por seu trabalho em matemática e astronomia em meio às tensões políticas e religiosas da cidade. A associação com o astrolábio será tratada com cautela histórica.
+- **Direção visual:** Museu de Alexandria, observatório, pergaminhos, instrumentos astronômicos e contraste entre luz solar e incêndio político.
+- **Atividade — Rota de fuga e resgate:**
+  - *Etapa 1:* Girar passarelas e espelhos em um cenário isométrico (estilo *Monument Valley*) para levar uma prova matemática corrigida aos discípulos desviando de patrulhas estáticas.
+  - *Etapa 2:* Selecionar 3 itens essenciais (entre 6 pergaminhos e instrumentos) para salvar antes que o fogo atinja a ala do acervo.
+- **Formato:** 3D / Isométrico — manipulação espacial e tomada de decisão.
+
+## 4.4. Bettisia Gozzadini — 1209–1261
+- **Área:** Direito e docência universitária.
+- **Contexto histórico:** Jurista associada à Universidade de Bolonha (Itália), lembrada pela docência em um período de forte restrição ao acesso feminino nas universidades europeias.
+- **Direção visual:** Toga acadêmica carmesim, cátedra de madeira escura, pergaminhos jurídicos e arcadas de Bolonha.
+- **Atividade — Ocupar o púlpito:** Durante uma sabatina acadêmica, acompanhar os argumentos apresentados em balões de fala, acionar o botão de interrupção no momento oportuno e escolher a objeção jurídica válida dentro de uma janela curta de tempo (3 a 4 segundos).
+- **Formato:** 2D — reação e escolha argumentativa cronometrada.
+
+## 4.5. Émilie du Châtelet — 1706–1749
+- **Área:** Física, matemática e filosofia.
+- **Contexto histórico:** Intelectual francesa do Iluminismo que traduziu e comentou os *Principia* de Newton e dialogou com conceitos de Leibniz sobre energia e movimento.
+- **Direção visual:** Seda iluminista, prismas de refração, manuscritos anotados nas margens e tinta dourada.
+- **Atividade — Tradução com patch:** Associar e encaixar anotações marginais de Newton e Leibniz em um manuscrito bilíngue até eliminar contradições e fechar a formulação física.
+- **Formato:** 2D — associação lógica e correspondência de blocos.
+
+## 4.6. Laura Bassi — 1711–1778
+- **Área:** Física experimental e docência universitária.
+- **Contexto histórico:** Segunda mulher na Europa a obter grau universitário e primeira a conquistar uma cátedra de física na Universidade de Bolonha.
+- **Direção visual:** Gabinete científico iluminista, pêndulos, contrapesos de latão e medalhas acadêmicas.
+- **Atividade — Demonstração ao vivo:** Ajustar comprimento de fio, massa e ponto de equilíbrio de um sistema de pêndulos diante da banca avaliadora até estabilizar a oscilação dentro da faixa esperada.
+- **Formato:** 2D — calibração contínua de parâmetros físicos.
+
+## 4.7. Ada Lovelace — 1815–1852
+- **Área:** Ciência da Computação (proto-programação).
+- **Contexto histórico:** Trabalhou nas notas sobre a Máquina Analítica de Charles Babbage, formulando um algoritmo pensado para processamento simbólico além de cálculos numéricos isolados.
+- **Direção visual:** Cartões perfurados vitorianos, engrenagens de latão e notas técnicas extensas.
+- **Atividade — Cartão perfurado:** Organizar blocos de instrução (`LER`, `SOMAR`, `REPETIR`, `IMPRIMIR`) em um cartão perfurado sem gerar *overflow* de laço e alternar a chave de saída entre *Números* e *Notas Musicais*.
+- **Formato:** 2D — lógica de sequenciamento e laços visuais.
+
+## 4.8. Marie Curie — 1867–1934
+- **Área:** Física e Química.
+- **Contexto histórico:** Pioneira nos estudos da radioatividade, descobriu o polônio e o rádio, recebeu dois Prêmios Nobel e impulsionou unidades móveis de radiografia durante a Primeira Guerra Mundial.
+- **Direção visual:** Laboratório histórico, chapas radiográficas, brilho azul-esverdeado discreto e instrumentos de medição.
+- **Atividade — Isolamento radioativo:** Gerenciar etapas de purificação de minério ao longo de turnos, equilibrando rendimento da amostra e um medidor de exposição que exige pausas e blindagem.
+- **Formato:** 2D — gerenciamento de variáveis e tomada de decisão.
+
+## 4.9. Lise Meitner — 1878–1968
+- **Área:** Física nuclear.
+- **Contexto histórico:** Participou decisivamente da pesquisa e da explicação teórica da fissão nuclear ao lado de Otto Hahn, tendo sua contribuição omitida na premiação oficial do Nobel.
+- **Direção visual:** Diagramas de núcleos atômicos, registros de medição em laboratório e interface estilo comparação de versões (*diff*).
+- **Atividade — Crédito no diff:** Reconstruir o esquema da divisão do núcleo atômico a partir das medições conjuntas e restaurar os trechos de autoria omitidos no relatório oficial comparado lado a lado.
+- **Formato:** 2D — reconstrução visual e auditoria documental (*diff*).
+
+## 4.10. Katherine Johnson — 1918–2020
+- **Área:** Matemática aplicada e mecânica orbital.
+- **Contexto histórico:** Matemática da NASA responsável por cálculos críticos de trajetória orbital para voos espaciais tripulados, superando barreiras de segregação racial e de gênero.
+- **Direção visual:** Régua de cálculo, quadros-negros com equações cônicas, curvas orbitais e telemetria espacial.
+- **Atividade — Janela orbital:** Ajustar ângulo de reentrada, impulso e ponto de amaragem sobre uma trajetória orbital curva até atingir a zona segura dentro da margem mínima de erro.
+- **Formato:** 2D — ajuste geométrico e cálculo interativo de trajetória.
+
+## 4.11. Margaret Hamilton — 1936–
+- **Área:** Engenharia de software aeroespacial.
+- **Contexto histórico:** Liderou a equipe de desenvolvimento do software de voo do programa Apollo no MIT/NASA, introduzindo arquitetura tolerante a falhas e priorização dinâmica de processos.
+- **Direção visual:** Pilhas de listagens impressas, console de telemetria Apollo e indicadores de prioridade de sistema.
+- **Atividade — Prioridade de interrupt:** Quando alarmes de sobrecarga disparam durante a descida lunar, identificar e encerrar processos secundários no console em tempo real para preservar a execução crítica de pouso.
+- **Formato:** 2D — triagem e gerenciamento de processos sob pressão.
+
+## 4.12. Sônia Guimarães & Sylvia dos Anjos — Séculos XX–XXI
+- **Área:** Física (Espectroscopia / Semicondutores) e Geociências (Geologia do Petróleo).
+- **Contexto histórico:** Referências brasileiras contemporâneas: Sônia Guimarães, primeira mulher negra doutora em Física no Brasil e professora do ITA; Sylvia dos Anjos, geóloga pioneira na Petrobras com atuação estratégica na exploração em águas profundas e pré-sal.
+- **Direção visual:** Dupla identidade — bancada óptica/espectral e quebra de barreiras institucionais (Sônia) conectadas a perfis estratigráficos e ondas sísmicas (Sylvia).
+- **Atividade — Dupla de travessia:**
+  - *Etapa 1 (Sônia):* Sintonizar frequências espectrais para atravessar barreiras ópticas e validar a amostra semicondutora.
+  - *Etapa 2 (Sylvia):* Interpretar sinais sísmicos para mapear camadas geológicas profundas e localizar o reservatório do pré-sal.
+- **Formato:** 2D — experiência em duas etapas conectadas.
+
+
+# 5. ACERVO COLECIONÁVEL / SGBD HISTÓRICO (13 CARTÕES)
+
+As 13 personagens abaixo compõem o **Acervo / SGBD Histórico**, acessível pelo ícone de banco de dados na barra superior da aplicação. Cada entrada funciona como um registro estruturado colecionável com biografia contextualizada, área STEM, período e impacto histórico:
+
+| # | Personagem | Período | Área STEM | Síntese do Registro no SGBD |
+| :--- | :--- | :--- | :--- | :--- |
+| **01** | **Hildegarda de Bingen** | 1098–1179 | Medicina Monástica e Botânica | Sistematizou saberes médicos, botânicos e naturais em tratados ilustrados na Alemanha medieval. |
+| **02** | **Novella d'Andrea** | Século XIV | Direito Canônico e Docência | Substituiu o pai na cátedra da Universidade de Bolonha, tornando-se símbolo do ensino jurídico feminino. |
+| **03** | **Margaret Cavendish** | 1623–1673 | Filosofia Natural | Publicou obras de filosofia natural em nome próprio na Inglaterra barroca, desafiando a exclusão acadêmica. |
+| **04** | **Maria Gaetana Agnesi** | 1718–1799 | Matemática e Filosofia | Autora de tratados fundamentais de cálculo e nomeada catedrática na Universidade de Bolonha. |
+| **05** | **Sophie Germain** | 1776–1831 | Matemática (Teoria dos Números) | Correspondeu-se sob pseudônimo masculino para contribuir com a teoria dos números e elasticidade. |
+| **06** | **Elizabeth Garrett Anderson** | 1836–1917 | Medicina e Cirurgia | Primeira cirurgiã moderna do Reino Unido, graduada na França e cofundadora de hospital liderado por mulheres. |
+| **07** | **Julia Lermontova** | 1846–1919 | Química | Química russa doutorada na Alemanha; refinou processos de separação dos metais do grupo da platina. |
+| **08** | **Rita Lobato Velho Lopes** | 1866–1954 | Medicina | Primeira mulher a concluir o curso de Medicina no Brasil (1887), após a Reforma Leôncio de Carvalho. |
+| **09** | **Bertha Lutz** | 1894–1976 | Zoologia e Ativismo Científico | Pesquisadora do Museu Nacional (RJ) e articuladora decisiva pelos direitos políticos e educacionais no Brasil. |
+| **10** | **Grace Hopper** | 1906–1992 | Engenharia de Software / Compiladores | Pioneira dos compiladores e das linguagens de programação legíveis, base para o COBOL. |
+| **11** | **Rosalind Franklin** | 1920–1958 | Biofísica e Cristalografia | Produziu a *Foto 51* por difração de raios X, chave para elucidar a estrutura helicoidal do DNA. |
+| **12** | **Radia Perlman** | 1951– | Redes de Computadores | Criadora do *Spanning Tree Protocol* (STP), essencial para evitar loops e estabilizar redes Ethernet. |
+| **13** | **Fei-Fei Li** | 1976– | Inteligência Artificial / Visão Computacional | Idealizadora do *ImageNet*, impulsionando o avanço moderno da visão computacional e IA. |
 
-**Área de atuação:** Medicina, obstetrícia e anatomia.
 
-**Contexto histórico:**
+# 6. PROGRESSÃO, NAVEGAÇÃO E ESTADO DO USUÁRIO
 
-Segundo uma tradição histórica, Agnodice teria se disfarçado de homem para estudar anatomia e atender pacientes em Atenas. A narrativa também relata sua defesa por um grupo de mulheres diante de acusações de outros profissionais.
+## 6.1. Exploração livre
 
-A apresentação deverá identificar a natureza tradicional desse relato.
+- Organização cronológica visual no mapa (5 eras), sem bloqueio sequencial obrigatório.
+- O usuário pode selecionar qualquer uma das 12 personagens jogáveis na ordem que desejar, reler biografias e repetir desafios.
 
-**Direção visual:**
-- Arquitetura grega.
-- Túnicas.
-- Pátio de estudos.
-- Tribunal.
-- Elementos relacionados à medicina antiga.
+## 6.2. Ciclo de recompensa (Mapa → Acervo SGBD)
 
-**Atividade — Troca de camada:**
+- O progresso do usuário registra:
+  - Personagens jogáveis visitadas (`0/12`).
+  - Desafios concluídos (`0/12`).
+  - Cartões desbloqueados no Acervo / SGBD (`3/13` iniciais até `13/13` ao completar a jornada).
+- O estado pode ser persistido localmente (`localStorage`) para uso imediato no navegador e sincronizado com a API REST / MySQL quando o back-end estiver ativo.
 
-A primeira parte consiste em uma atividade de movimentação inspirada no funcionamento do jogo da cobrinha.
-
-O personagem deixa rastros durante o deslocamento, que precisam desaparecer antes que determinados caminhos possam ser utilizados novamente. O objetivo é atravessar o espaço sem colidir com os obstáculos ou com os próprios rastros.
-
-A segunda parte consiste na organização de um dossiê de defesa no tribunal, utilizando depoimentos de pacientes apresentados em balões de diálogo e opções de escolha.
-
-**Formato previsto:** atividade 2D com movimentação e escolhas.
-
-## 4.3. Hipátia de Alexandria — aproximadamente 370–415 d.C.
-
-**Área de atuação:** Matemática, filosofia e astronomia.
-
-**Contexto histórico:**
-
-Hipátia foi uma filósofa e professora de Alexandria, reconhecida por seus estudos e atividades intelectuais nas áreas de matemática e astronomia.
-
-Sua trajetória deverá ser contextualizada considerando o ambiente intelectual de Alexandria e os conflitos políticos e religiosos do período.
-
-A atribuição da invenção do astrolábio deverá ser tratada com cautela.
-
-**Direção visual:**
-- Alexandria.
-- Museu e espaços de estudo.
-- Pergaminhos.
-- Instrumentos astronômicos.
-- Observatório.
-- Elementos associados a Teon e aos discípulos.
-
-**Atividade — Rota de fuga e resgate:**
-
-O usuário deverá percorrer uma rota para devolver uma prova matemática corrigida aos discípulos, desviando de patrulhas.
-
-Ao final, deverá decidir quais materiais preservar diante de uma situação de destruição do ambiente.
-
-A estrutura definitiva da jogabilidade ainda está em desenvolvimento.
-
-**Formato previsto:** exploração e tomada de decisões.
-
-## 4.4. Hildegarda de Bingen — 1098–1179
-
-**Área de atuação:** Medicina monástica, botânica, filosofia natural, teologia e escrita.
-
-**Contexto histórico:**
-
-Monja beneditina alemã que produziu escritos relacionados à natureza, medicina e conhecimento religioso, combinando saberes herdados com observações e práticas de seu contexto.
-
-**Direção visual:**
-- Iluminuras medievais.
-- Ervas medicinais.
-- Hábito monástico.
-- Manuscritos.
-- Diagramas naturais e cosmológicos.
-
-**Atividade — Grade monástica:**
-
-O usuário deverá organizar ervas, humores e horários em um tabuleiro fechado, seguindo um padrão de organização.
-
-As instruções poderão estar disponíveis no próprio tabuleiro, funcionando como referência para a resolução.
-
-A proposta é seguir uma lógica de organização semelhante à atividade de preparação de fórmulas de Merit-Ptah.
-
-**Formato previsto:** atividade 2D baseada em organização de elementos.
-
-## 4.5. Bettisia Gozzadini — 1209–1261
-
-**Área de atuação:** Direito e docência universitária.
-
-**Contexto histórico:**
-
-Associada à Universidade de Bolonha, Bettisia Gozzadini é lembrada por sua atuação acadêmica e docência em um período de acesso restrito das mulheres ao ensino superior.
-
-**Direção visual:**
-- Universidade de Bolonha.
-- Cátedra.
-- Pergaminhos jurídicos.
-- Arquitetura medieval.
-- Toga acadêmica.
-
-**Atividade — Ocupar o púlpito:**
-
-O usuário deverá responder a questionamentos durante uma sabatina.
-
-A interface apresentará falas em balões de diálogo e opções de resposta, como contestar, defender ou apresentar argumentos.
-
-O jogador terá aproximadamente três segundos para selecionar uma opção válida. Respostas inadequadas poderão reduzir uma porcentagem da vida disponível.
-
-**Formato previsto:** atividade 2D com escolhas e limite de tempo.
-
-## 4.6. Novella d'Andrea — século XIV
-
-**Área de atuação:** Direito canônico e docência.
-
-**Contexto histórico:**
-
-Associada à Universidade de Bolonha, Novella d'Andrea é tradicionalmente lembrada por substituir o pai, Giovanni d'Andrea, em atividades de ensino.
-
-**Direção visual:**
-- Universidade medieval.
-- Cátedra.
-- Manuscritos.
-- Biombos e cortinas.
-- Documentos jurídicos.
-
-**Atividade — Substituição de slot:**
-
-A proposta inicial consiste em manter uma aula em funcionamento, assumindo a posição anteriormente ocupada pelo pai e utilizando seus registros, índices e precedentes.
-
-A mecânica ainda precisa ser definida e simplificada para garantir que a atividade seja intuitiva.
-
-**Formato previsto:** em definição.
-
-## 4.7. Margaret Cavendish — 1623–1673
-
-**Área de atuação:** Filosofia natural e escrita científica.
-
-**Contexto histórico:**
-
-Aristocrata inglesa que produziu obras relacionadas à filosofia natural em um período no qual o acesso feminino aos círculos acadêmicos era bastante limitado.
-
-**Direção visual:**
-- Veludo bordô.
-- Livros impressos.
-- Período barroco.
-- Manuscritos.
-- Prensas domésticas.
-
-**Atividade — Impressão clandestina:**
-
-O usuário deverá montar cadernos utilizando uma prensa doméstica, organizando páginas e referências.
-
-A atividade terá caráter mais tranquilo, com possibilidade de repetição antes de sua conclusão.
-
-**Formato previsto:** atividade 2D de montagem e organização.
-
-## 4.8. Émilie du Châtelet — 1706–1749
-
-**Área de atuação:** Física, matemática e filosofia.
-
-**Contexto histórico:**
-
-Intelectual francesa do Iluminismo que traduziu e comentou trabalhos de Newton, dialogou com ideias de Leibniz e contribuiu para a divulgação do conhecimento científico.
-
-**Direção visual:**
-- Manuscritos.
-- Prismas.
-- Instrumentos científicos.
-- Seda iluminista.
-- Anotações matemáticas.
-
-**Atividade — Tradução com patch:**
-
-O usuário deverá relacionar anotações e equações associadas a Newton e Leibniz, organizando os elementos até que o argumento esteja coerente.
-
-A atividade poderá utilizar instruções de associação ou elementos de memória.
-
-**Formato previsto:** atividade 2D de associação.
-
-## 4.9. Laura Bassi — 1711–1778
-
-**Área de atuação:** Física e docência universitária.
-
-**Contexto histórico:**
-
-Laura Bassi foi professora e pesquisadora italiana, reconhecida por sua atuação na Universidade de Bolonha e por sua posição pioneira na docência universitária em física.
-
-**Direção visual:**
-- Instrumentos de mecânica clássica.
-- Pêndulos.
-- Pesos.
-- Medalhas acadêmicas.
-- Gabinete científico.
-
-**Atividade — Demonstração ao vivo:**
-
-O usuário deverá calibrar pêndulos e pesos diante de uma banca avaliadora.
-
-A atividade envolve observar os instrumentos e realizar ajustes para alcançar a configuração adequada.
-
-**Formato previsto:** atividade de interação e calibração.
-
-## 4.10. Maria Gaetana Agnesi — 1718–1799
-
-**Área de atuação:** Matemática e filosofia.
-
-**Contexto histórico:**
-
-Matemática italiana reconhecida por seus trabalhos matemáticos e por sua trajetória acadêmica na Universidade de Bolonha.
-
-**Direção visual:**
-- Curvas algébricas.
-- Cadernos matemáticos.
-- Manuscritos.
-- Instrumentos de escrita.
-- Ambiente iluminista.
-
-**Atividade — Curva sem atalho:**
-
-O usuário deverá conectar pontos de um sistema algébrico, respeitando as regras apresentadas no manual didático e sem pular etapas.
-
-**Formato previsto:** atividade 2D baseada em conexões e raciocínio lógico.
-
-## 4.11. Sophie Germain — 1776–1831
-
-**Área de atuação:** Matemática.
-
-**Contexto histórico:**
-
-Matemática francesa que desenvolveu seus estudos em um ambiente no qual mulheres enfrentavam restrições de acesso à educação e ao reconhecimento acadêmico.
-
-Utilizou correspondências e um pseudônimo masculino em parte de sua trajetória intelectual.
-
-**Direção visual:**
-- Cartas.
-- Correspondências.
-- Pseudônimos.
-- Papel envelhecido.
-- Manuscritos matemáticos.
-
-**Atividade — Ping por carta:**
-
-O usuário deverá enviar soluções matemáticas utilizando um codinome e reconstruir respostas recebidas com trechos embaralhados ou incompletos.
-
-**Formato previsto:** atividade 2D de organização de mensagens.
-
-## 4.12. Ada Lovelace — 1815–1852
-
-**Área de atuação:** Matemática e história da computação.
-
-**Contexto histórico:**
-
-Ada Lovelace trabalhou nas notas sobre a Máquina Analítica de Charles Babbage, sendo amplamente reconhecida por escrever um algoritmo destinado à execução por uma máquina.
-
-**Direção visual:**
-- Cartões perfurados.
-- Engrenagens de latão.
-- Máquinas mecânicas.
-- Manuscritos.
-- Estética vitoriana.
-
-**Atividade — Cartão perfurado:**
-
-O usuário deverá traduzir uma sequência matemática em furos de uma fita, respeitando a sequência de instruções e evitando erros relacionados à repetição.
-
-A atividade também deverá apresentar a possibilidade de utilizar instruções para além de operações numéricas.
-
-**Formato previsto:** atividade 2D de lógica e sequenciamento.
-
-## 4.13. Elizabeth Garrett Anderson — 1836–1917
-
-**Área de atuação:** Medicina, cirurgia e ativismo político.
-
-**Contexto histórico:**
-
-Médica britânica pioneira, reconhecida por sua trajetória na formação médica, pela criação de instituições de atendimento e pela atuação política em defesa dos direitos das mulheres.
-
-**Direção visual:**
-- Jaleco vitoriano.
-- Maleta médica.
-- Documentos.
-- Faixas sufragistas.
-- Hospitais históricos.
-
-**Atividade — Desbloquear licença:**
-
-O usuário deverá organizar aprovações e documentos relacionados a diferentes jurisdições, considerando sua trajetória entre Reino Unido e França.
-
-O objetivo da atividade está associado à obtenção de autorização profissional e à abertura de um hospital próprio.
-
-**Formato previsto:** atividade 2D de organização documental.
-
-## 4.14. Julia Lermontova — 1846–1919
-
-**Área de atuação:** Química.
-
-**Contexto histórico:**
-
-Química russa que obteve doutorado na Alemanha e desenvolveu pesquisas relacionadas à separação de metais do grupo da platina.
-
-**Direção visual:**
-- Vidrarias de laboratório.
-- Metais.
-- Correspondências.
-- Instrumentos químicos.
-- Ambiente laboratorial do século XIX.
-
-**Atividade — Destilação às cegas:**
-
-O usuário deverá separar metais do grupo da platina utilizando pistas fragmentadas encontradas em correspondências.
-
-As informações funcionam como referências para identificar os procedimentos e reagentes necessários.
-
-**Formato previsto:** atividade de associação e organização de elementos.
-
-## 4.15. Marie Curie — 1867–1934
-
-**Área de atuação:** Física e Química.
-
-**Contexto histórico:**
-
-Marie Curie foi uma cientista pioneira nos estudos da radioatividade, participou da descoberta do polônio e do rádio e recebeu dois prêmios Nobel.
-
-Sua trajetória também envolve o desenvolvimento de aplicações científicas e médicas da radioatividade e dos raios X.
-
-**Direção visual:**
-- Laboratório.
-- Chapas radiográficas.
-- Elementos fluorescentes.
-- Instrumentos de medição.
-- Equipamentos científicos históricos.
-
-**Atividade — Isolamento térmico/radioativo:**
-
-O usuário deverá acompanhar um processo de refinamento de minério, administrando um medidor de risco que aumenta a cada turno.
-
-A atividade busca representar a complexidade e os riscos envolvidos no trabalho experimental.
-
-**Formato previsto:** atividade de gerenciamento de variáveis e tomada de decisões.
-
-A representação dos riscos deverá evitar banalizar os efeitos da exposição à radiação.
-
-## 4.16. Rita Lobato Velho Lopes — 1866–1954
-
-**Área de atuação:** Medicina.
-
-**Contexto histórico:**
-
-Rita Lobato Velho Lopes foi a primeira mulher a obter diploma de medicina no Brasil, em 1887, em um período de transformações no acesso feminino ao ensino superior.
-
-**Direção visual:**
-- Documentos brasileiros do século XIX.
-- Diplomas.
-- Registros acadêmicos.
-- Elementos institucionais históricos.
-- Arquitetura da época.
-
-**Atividade — Chave de reforma:**
-
-O usuário deverá organizar documentos e requisitos relacionados à matrícula e à formação médica, considerando as mudanças institucionais posteriores à Reforma Leôncio de Carvalho.
-
-**Formato previsto:** atividade 2D de organização documental.
-
-## 4.17. Lise Meitner — 1878–1968
-
-**Área de atuação:** Física nuclear.
-
-**Contexto histórico:**
-
-Lise Meitner participou dos estudos que levaram à compreensão da fissão nuclear, trabalhando em colaboração com Otto Hahn.
-
-Sua trajetória também é importante para discutir reconhecimento científico e atribuição de autoria.
-
-**Direção visual:**
-- Núcleos atômicos.
-- Diagramas científicos.
-- Documentos de pesquisa.
-- Instrumentos de laboratório.
-- Elementos relacionados à fissão nuclear.
-
-**Atividade — Crédito no diff:**
-
-O usuário deverá reconstruir a divisão de um núcleo a partir de medições conjuntas e analisar registros relacionados à participação dos pesquisadores.
-
-A atividade também deverá abordar a questão da autoria e do reconhecimento científico.
-
-**Formato previsto:** atividade de associação e reconstrução de informações.
-
-## 4.18. Bertha Lutz — 1894–1976
-
-**Área de atuação:** Zoologia, ciência e ativismo.
-
-**Contexto histórico:**
-
-Pesquisadora do Museu Nacional, Bertha Lutz também teve participação importante nos movimentos de ampliação dos direitos políticos e educacionais das mulheres no Brasil.
-
-**Direção visual:**
-- Espécimes de anfíbios.
-- Arquivos científicos.
-- Museu Nacional.
-- Documentos históricos.
-- Tipografia de manifestos.
-
-**Atividade — Grafo de coalizão:**
-
-O usuário deverá conectar diferentes grupos, como laboratório, imprensa e movimento estudantil, em um tabuleiro que representa a cidade.
-
-O objetivo é construir relações entre os grupos para ampliar as possibilidades de participação feminina nas universidades.
-
-**Formato previsto:** atividade 2D baseada em grafos e conexões.
-
-## 4.19. Grace Hopper — 1906–1992
-
-**Área de atuação:** Computação e engenharia de software.
-
-**Contexto histórico:**
-
-Grace Hopper foi uma das principais pioneiras da computação, contribuindo para o desenvolvimento de compiladores e linguagens de programação mais próximas da linguagem humana.
-
-Sua trajetória está relacionada à evolução da programação e à popularização de linguagens como COBOL.
-
-**Direção visual:**
-- Fitas magnéticas.
-- Computadores históricos.
-- Relés.
-- Uniforme naval.
-- Registros técnicos.
-
-**Atividade — Compilar o idioma:**
-
-O usuário deverá agrupar instruções repetitivas de máquina em blocos mais legíveis e identificar um erro físico relacionado a um relé.
-
-**Formato previsto:** atividade 2D de organização de instruções e identificação de erros.
-
-## 4.20. Katherine Johnson — 1918–2020
-
-**Área de atuação:** Matemática aplicada e mecânica orbital.
-
-**Contexto histórico:**
-
-Matemática norte-americana que trabalhou na NASA, realizando cálculos fundamentais para trajetórias de voos espaciais.
-
-Sua trajetória também representa a presença de mulheres negras em ambientes científicos marcados por segregação racial e de gênero.
-
-**Direção visual:**
-- Régua de cálculo.
-- Trajetórias orbitais.
-- Quadros de equações.
-- Instrumentos matemáticos.
-- Elementos espaciais.
-
-**Atividade — Janela orbital:**
-
-O usuário deverá recalcular trajetórias manuais diante de uma falha na verificação realizada pelo computador.
-
-A atividade envolve precisão e respeito a uma margem mínima de erro.
-
-**Formato previsto:** atividade matemática interativa.
-
-## 4.21. Rosalind Franklin — 1920–1958
-
-**Área de atuação:** Biofísica e cristalografia de raios X.
-
-**Contexto histórico:**
-
-Rosalind Franklin produziu imagens de difração de raios X fundamentais para a compreensão da estrutura do DNA.
-
-Sua trajetória também é importante para discutir reconhecimento, colaboração e utilização de dados científicos.
-
-**Direção visual:**
-- Foto 51.
-- Padrões de difração.
-- Câmara escura.
-- Equipamentos de laboratório.
-- Imagens cristalográficas.
-
-**Atividade — Revelar a simetria:**
-
-O usuário deverá alinhar um feixe de raios X até que o padrão em X associado à estrutura helicoidal fique nítido.
-
-A atividade também envolve preservar a placa e impedir que seus registros sejam expostos indevidamente.
-
-**Formato previsto:** atividade de alinhamento e interação com elementos visuais.
-
-## 4.22. Margaret Hamilton — 1936–
-
-**Área de atuação:** Engenharia de software aeroespacial.
-
-**Contexto histórico:**
-
-Margaret Hamilton liderou atividades relacionadas ao desenvolvimento do software de voo utilizado no programa Apollo, contribuindo para a engenharia de sistemas capazes de lidar com falhas e situações críticas.
-
-**Direção visual:**
-- Listagens de código.
-- Consoles de voo.
-- Diagramas de sistemas.
-- Equipamentos históricos.
-- Elementos de engenharia de software.
-
-**Atividade — Prioridade de interrupt:**
-
-O usuário deverá priorizar processos em um console de voo, removendo ou reduzindo atividades secundárias para manter as operações essenciais funcionando durante uma situação crítica.
-
-**Formato previsto:** atividade de gerenciamento de processos e prioridades.
-
-## 4.23. Radia Perlman — 1951–
-
-**Área de atuação:** Redes de computadores.
-
-**Contexto histórico:**
-
-Engenheira e pesquisadora conhecida por suas contribuições para redes de computadores, especialmente pelo desenvolvimento do Spanning Tree Protocol, utilizado para evitar loops em redes Ethernet.
-
-**Direção visual:**
-- Grafos.
-- Cabos de rede.
-- Nós e conexões.
-- Diagramas de infraestrutura.
-- Elementos de redes.
-
-**Atividade — Cortar o loop:**
-
-O usuário deverá identificar e desligar conexões redundantes em uma rede, eliminando ciclos e mantendo a comunicação entre os nós.
-
-**Formato previsto:** atividade 2D baseada em grafos.
-
-## 4.24. Fei-Fei Li — 1976–
-
-**Área de atuação:** Inteligência artificial e visão computacional.
-
-**Contexto histórico:**
-
-Pesquisadora reconhecida por seu trabalho relacionado ao ImageNet e à construção de conjuntos de dados em larga escala para o desenvolvimento de sistemas de visão computacional.
-
-**Direção visual:**
-- Mosaicos de imagens.
-- Conjuntos de dados.
-- Caixas delimitadoras.
-- Interfaces de classificação.
-- Elementos de inteligência artificial.
-
-**Atividade — Curadoria em escala:**
-
-O usuário deverá organizar e revisar rótulos de um conjunto de dados, buscando equilibrar a cobertura visual e identificar possíveis problemas de viés na amostragem.
-
-**Formato previsto:** atividade 2D de classificação e organização de dados.
-
-## 4.25. Sônia Guimarães e Sylvia dos Anjos — séculos XX–XXI
-
-**Áreas de atuação:** Física e geociências.
-
-**Contexto histórico:**
-
-A experiência reúne duas referências brasileiras:
-
-- Sônia Guimarães, física e primeira mulher negra a obter o título de doutora em Física no Brasil, além de professora e pesquisadora.
-- Sylvia dos Anjos, geóloga com trajetória relacionada à indústria do petróleo e à atuação na Petrobras.
-
-A apresentação deverá contextualizar individualmente suas contribuições.
-
-**Direção visual:**
-
-Sônia:
-- Instrumentos de física.
-- Elementos de espectroscopia.
-- Ambiente acadêmico.
-- Representação de barreiras institucionais.
-
-Sylvia:
-- Estratigrafia.
-- Sísmica.
-- Camadas geológicas.
-- Elementos relacionados à exploração de petróleo.
-
-**Atividade — Dupla de travessia:**
-
-A proposta reúne duas atividades conectadas:
-
-1. Uma atividade relacionada à física e à superação de barreiras institucionais, com elementos de timing espectral e acadêmico.
-2. Uma atividade relacionada à leitura sísmica e à interpretação de camadas profundas.
-
-**Formato previsto:** experiência composta por duas etapas conectadas.
-
----
-
-# 5. PROGRESSÃO E NAVEGAÇÃO
-
-## 5.1. Organização cronológica
-
-As personagens serão distribuídas em períodos históricos.
-
-Essa organização deverá permitir que o usuário perceba a continuidade das contribuições femininas ao longo do tempo e as transformações nas oportunidades de participação científica.
-
-## 5.2. Exploração livre
-
-Apesar da organização cronológica, não haverá progressão obrigatória.
-
-O usuário poderá:
-
-- Selecionar qualquer período disponível.
-- Escolher qualquer personagem.
-- Consultar biografias independentemente da ordem.
-- Iniciar atividades sem concluir desafios anteriores.
-- Retornar a personagens já visitadas.
-
-## 5.3. Independência dos desafios
-
-Cada atividade deverá possuir seu próprio estado de execução.
-
-A conclusão de uma atividade não será requisito para iniciar outra.
-
-O sistema deverá permitir identificar quais personagens já foram visitadas e quais atividades foram concluídas.
-
----
-
-# 6. SISTEMA DE INTERFACE E EXPERIÊNCIA DO USUÁRIO
-
-A interface deverá facilitar a navegação e a compreensão das atividades.
-
-Elementos previstos:
-
-- Landing page.
-- Mapa de exploração.
-- Identificação das personagens.
-- Apresentação biográfica.
-- Área de atividade interativa.
-- Elementos de orientação e instrução.
-- Feedback das ações realizadas.
-- Indicadores de conclusão.
-
-A apresentação deverá manter consistência entre as diferentes atividades, mesmo quando houver diferenças entre experiências 2D e 3D.
-
-As instruções deverão ser claras, especialmente nas atividades que envolvem lógica, matemática ou sequências de ações.
-
----
 
 # 7. ARQUITETURA TÉCNICA
 
 ## 7.1. Front-end
+- **Tecnologias:** React, JavaScript, HTML5, CSS3, Three.js (aplicado seletivamente ao mapa isométrico/3D e à cena espacial de Hipátia).
+- **Motor modular de desafios:** os 12 minigames são agrupados em **4 arquétipos de componentes reutilizáveis** para evitar duplicação de código:
+  1. *Bancada / Associação* (Merit-Ptah, Émilie du Châtelet, Lise Meitner).
+  2. *Simulação / Calibração* (Laura Bassi, Marie Curie, Katherine Johnson, Sônia & Sylvia).
+  3. *Lógica / Console* (Ada Lovelace, Margaret Hamilton).
+  4. *Espacial / Narrativo* (Agnodice, Hipátia, Bettisia Gozzadini).
 
-**Tecnologias:**
-- React.
-- JavaScript.
-- HTML.
-- CSS.
-- Three.js.
+## 7.2. Back-end e Banco de Dados
+- **API:** Node.js + Express (API REST).
+- **Banco de Dados:** MySQL (armazenando o catálogo das 25 personagens, metadados dos 13 cartões colecionáveis e registros de progresso).
+- **Infraestrutura:** VPS Ubuntu, Nginx (proxy reverso) e Docker.
 
-O React será responsável pela construção da interface, gerenciamento dos componentes e navegação entre as áreas da plataforma.
-
-O Three.js será utilizado nas experiências que exigirem renderização e interação tridimensional.
-
-As atividades 2D poderão ser implementadas por meio de componentes convencionais da interface, sem necessidade de utilizar Three.js em todos os casos.
-
-## 7.2. Back-end
-
-**Tecnologias:**
-- Node.js.
-- Express.
-- API REST.
-
-O back-end será responsável pela comunicação entre a aplicação e o banco de dados, além de disponibilizar os dados necessários para o funcionamento da plataforma.
-
-## 7.3. Banco de dados
-
-**Tecnologia:** MySQL.
-
-O banco deverá armazenar os dados estruturados da plataforma, incluindo informações das personagens e, conforme a necessidade da implementação, registros relacionados ao progresso dos usuários.
-
-## 7.4. Infraestrutura
-
-**Tecnologias e ferramentas:**
-- VPS Linux.
-- Ubuntu Server.
-- Nginx.
-- Docker.
-- Git.
-- GitHub.
-
-A aplicação será hospedada em um servidor VPS, com configuração do ambiente de execução e publicação da aplicação web.
-
-O Nginx será utilizado como servidor web e proxy reverso, conforme a arquitetura de implantação.
-
-O Docker poderá ser utilizado para organizar e executar os serviços da aplicação.
-
-O Git e o GitHub serão utilizados para versionamento e gerenciamento do código-fonte.
-
----
-
-# 8. ORGANIZAÇÃO TÉCNICA DO PROJETO
-
-A aplicação deverá ser organizada de forma modular, evitando que cada personagem seja implementada como uma aplicação independente.
-
-A estrutura técnica deverá permitir reutilizar componentes e organizar as atividades de acordo com suas características.
-
-Uma proposta inicial de organização:
+## 7.3. Organização de pastas prevista
 
 ```text
 src/
 ├── components/
-│   ├── Header/
-│   ├── CharacterCard/
-│   ├── Biography/
-│   └── ProgressMap/
-│
+│   ├── Header/              # Barra superior + botão/badge do Acervo SGBD
+│   ├── CharacterCard/       # Cartão visual padronizado
+│   ├── BiographyDrawer/     # Apresentação histórica antes do desafio
+│   ├── CollectibleVault/    # Modal/tela do Acervo SGBD (13 cartões)
+│   └── ChallengeShell/      # Moldura padrão (objetivo, dica ?, reiniciar)
 ├── pages/
 │   ├── Landing/
 │   ├── Map/
 │   └── Challenge/
-│
 ├── challenges/
-│   ├── 2d/
-│   └── 3d/
-│
+│   ├── archetypes/          # Motores reutilizáveis (Bancada, Calibração, Console, Grid)
+│   └── configs/             # Configurações específicas das 12 personagens
 ├── data/
-│   └── characters.js
-│
+│   ├── playableCharacters.js    # As 12 personagens jogáveis
+│   └── collectibleCards.js      # Os 13 cartões do Acervo SGBD
 ├── services/
 │   └── api.js
-│
 └── styles/
 ```
 
-Essa estrutura é uma referência inicial e poderá ser ajustada durante a implementação.
 
-## 8.1. Cadastro das personagens
+# 8. CONTEÚDO HISTÓRICO E RESPONSABILIDADE
 
-As informações das personagens deverão ser organizadas de maneira estruturada.
+- Todas as biografias (das 12 jogáveis e dos 13 cartões do SGBD) devem distinguir claramente **fatos documentados** de **tradições históricas ou atribuições debatidas** (ex.: Merit-Ptah, Agnodice, Novella d'Andrea e o astrolábio de Hipátia).
+- Contextos sensíveis (como exposição à radiação em Marie Curie, omissão de autoria em Lise Meitner e Rosalind Franklin, e segregação enfrentada por Katherine Johnson e Sônia Guimarães) devem ser apresentados com respeito educativo e precisão histórica.
 
-Isso permitirá que a interface carregue os dados de cada personagem sem a necessidade de criar uma página independente para cada uma.
 
-## 8.2. Componentes reutilizáveis
+# 9. CONTROLE DE ESCOPO E ENTREGAS
 
-Elementos como apresentação biográfica, identificação da personagem, navegação e feedback poderão ser reutilizados.
+O acompanhamento do desenvolvimento separa claramente conteúdo de código jogável:
 
-## 8.3. Atividades independentes
+1. **Base de dados e catálogo:** 12 personagens jogáveis + 13 cartões colecionáveis estruturados em `data/`.
+2. **Navegação e Acervo SGBD:** Landing Page, Mapa cronológico livre e interface do baú/SGBD funcional.
+3. **Implementação dos 4 arquétipos de desafio:** cobrindo as 12 atividades interativas.
+4. **Polimento e deploy:** testes de responsividade, integração com API/MySQL e publicação na VPS.
 
-Cada atividade deverá possuir sua própria implementação, mas seguir uma estrutura comum de integração com a aplicação principal.
 
-Essa separação permitirá combinar desafios 2D e 3D sem comprometer a organização geral do projeto.
+# 10. ESPECIFICAÇÃO DE GAME DESIGN E INTERFACE (MÓDULOS DETALHADOS)
 
----
+## 10.1. Padrões de Jogabilidade e Condições de Vitória
 
-# 9. CONTEÚDO HISTÓRICO E RESPONSABILIDADE
+- **Feedback não punitivo:** falhas (ex.: dose errada, sobrecarga de radiação ou erro na sabatina) exibem uma explicação curta do motivo científico/histórico e permitem reiniciar imediatamente sem bloquear o progresso.
+- **Condição de conclusão:** cada desafio possui um objetivo único e mensurável; ao concluir, marca o totem no mapa e libera o próximo cartão no **Acervo / SGBD**.
+- **Acessibilidade de ritmo:** desafios com tempo (Merit-Ptah, Bettisia, Margaret Hamilton) oferecem opção de *"Modo Leitura / Tempo Estendido"* no menu de ajuda para inclusão de diferentes perfis de jogadoras.
 
-O projeto trabalha com personagens de períodos e contextos históricos diferentes.
+## 10.2. Interface e Experiência Visual
 
-Por isso, a apresentação das informações deverá considerar a qualidade e a natureza das fontes utilizadas.
+### 1. Composição da Landing Page
+- **Hero principal:** Título **SHEBUILD**, subtítulo sobre a jornada feminina em STEM, cena arquitetônica isométrica inspirada em *Monument Valley* e botão primário **"Explorar o Mapa"**.
+- **Guia visual em 3 etapas:** *1. Escolha uma era → 2. Leia a trajetória → 3. Resolva o desafio e colete registros no SGBD*.
+- **Rodapé institucional:** Créditos da competição *Sisters Build – Tech for Women* e acesso rápido ao mapa.
 
-Algumas personagens possuem trajetórias documentadas de maneira desigual ou associadas a tradições históricas cuja autenticidade é debatida.
+### 2. Apresentação Visual do Mapa de Exploração
+- **Arquitetura contínua em 5 alas cronológicas:** Antiguidade, Idade Média, Iluminismo/Idade Moderna, Século XIX–Início do XX e Contemporâneo, conectadas por escadarias e pontes isométricas.
+- **12 Totens Interativos:** posicionados ao longo das alas com estados visuais distintos (*Não visitado*, *Biografia lida*, *Concluído*).
+- **HUD Superior Minimalista:**
+  - Contador de desafios concluídos (`X / 12`).
+  - **Botão / Badge do Acervo SGBD (`X / 13 cartões`):** ícone estilizado de cilindro de banco de dados / baú com indicador luminoso sempre que um novo cartão for desbloqueado.
+  - Filtro rápido por área (**S** · **T** · **E** · **M**).
 
-Nesses casos, a apresentação deverá:
+### 3. Identidade Visual por Período Histórico
 
-- Identificar quando uma informação deriva de tradição ou relato histórico.
-- Diferenciar fatos documentados de hipóteses.
-- Evitar apresentar atribuições controversas como fatos estabelecidos.
-- Contextualizar a contribuição de cada personagem.
-- Preservar a importância histórica e cultural das narrativas sem eliminar suas incertezas.
+| Período | Personagens no Mapa | Paleta Principal | Elementos Visuais |
+| :--- | :--- | :--- | :--- |
+| **Antiguidade** | Merit-Ptah, Agnodice, Hipátia | Areia, terracota, lápis-lazúli e dourado fosco | Papiro, mármore grego, pedra calcária e observatório |
+| **Idade Média** | Bettisia Gozzadini | Carmesim, pergaminho envelhecido e madeira escura | Arcadas de Bolonha, cátedra e selos jurídicos |
+| **Iluminismo** | Émilie du Châtelet, Laura Bassi | Azul-prússia, latão, seda e marfim | Prismas, pêndulos, manuscritos e instrumentos ópticos |
+| **Século XIX – Início XX** | Ada Lovelace, Marie Curie, Lise Meitner | Verde-fosforescente, cinza-chumbo e cobre | Cartões perfurados, engrenagens, chapas de raio X e diagramas nucleares |
+| **Século XX – Contemporâneo** | Katherine Johnson, Margaret Hamilton, Sônia Guimarães & Sylvia dos Anjos | Azul-cobalto, grafite, ciano técnico e âmbar | Órbitas espaciais, consoles Apollo, espectros ópticos e camadas sísmicas |
 
-As biografias deverão ser revisadas antes da publicação definitiva.
-
----
-
-# 10. ESCOPO DO PROJETO
-
-## 10.1. Conteúdo previsto
-
-- 25 personagens representadas no mapa.
-- 25 apresentações biográficas, incluindo a experiência conjunta de Sônia Guimarães e Sylvia dos Anjos.
-- Organização cronológica por períodos históricos.
-- Navegação livre entre personagens.
-- Atividades interativas associadas às personagens.
-- Combinação de experiências 2D e 3D.
-- Landing page.
-- Interface de exploração.
-- Sistema de navegação.
-- Integração com back-end e banco de dados.
-
-## 10.2. Princípios de implementação
-
-A implementação deverá priorizar:
-
-- Reutilização de componentes.
-- Separação entre interface e lógica das atividades.
-- Organização dos dados.
-- Simplicidade de navegação.
-- Clareza das instruções.
-- Funcionamento independente dos desafios.
-- Uso de 3D somente quando necessário.
-
-## 10.3. Controle de escopo
-
-A presença das 25 personagens no mapa, a apresentação de suas biografias e a implementação de suas atividades são entregas distintas.
-
-O acompanhamento do desenvolvimento deverá considerar separadamente:
-
-1. Personagem cadastrada.
-2. Biografia implementada.
-3. Atividade implementada.
-4. Atividade testada.
-5. Integração com a navegação concluída.
-
-Essa separação permitirá acompanhar o avanço real do projeto sem confundir conteúdo cadastrado com funcionalidades concluídas.
-
----
-
-# 11. PENDÊNCIAS DE DESENVOLVIMENTO
-
-As decisões abaixo ainda precisam ser definidas durante o processo de desenvolvimento.
-
-## 11.1. Game design
-
-- Detalhamento da jogabilidade de Hipátia.
-- Definição da atividade de Novella d'Andrea.
-- Refinamento das atividades que ainda possuem instruções incompletas.
-- Definição das condições de conclusão de cada desafio.
-- Definição dos elementos de feedback das atividades.
-
-## 11.2. Interface e experiência visual
-
-- Definição da composição final da landing page.
-- Definição da apresentação visual do mapa.
-- Definição da identidade visual de cada período.
-- Definição dos padrões de navegação entre biografia e atividade.
-- Definição dos elementos de orientação dentro dos desafios.
-
-## 11.3. Desenvolvimento técnico
-
-- Estrutura definitiva do projeto React.
-- Modelagem do banco de dados.
-- Definição das rotas da API REST.
-- Integração entre front-end e back-end.
-- Implementação das atividades 2D.
-- Implementação das experiências 3D necessárias.
-- Configuração do ambiente de produção.
-- Implantação na VPS.
-- Testes de funcionamento e responsividade.
-
----
-
-# 12. RESULTADO ESPERADO
-
-O resultado esperado é uma plataforma web interativa que reúna 25 referências femininas relacionadas às áreas STEM em uma experiência de exploração organizada cronologicamente.
-
-O usuário deverá conseguir navegar livremente entre períodos históricos, conhecer as trajetórias das personagens e participar de atividades relacionadas às suas áreas de atuação.
-
-A experiência deverá combinar conteúdo histórico, interação e exploração visual, oferecendo uma alternativa mais participativa à apresentação tradicional de biografias.
-
-Além do resultado funcional, o desenvolvimento deverá contemplar uma aplicação estruturada, documentada e publicada em ambiente de produção.
+### 4. Fluxo entre Biografia, Atividade e Acervo SGBD
+- **Cartão Biográfico:** abre antes do desafio com contexto histórico, contribuições e botão **"Iniciar Atividade"**.
+- **Moldura Padrão de Desafio (`ChallengeShell`):**
+  - Barra superior com objetivo em 1 frase, botão **"Rever Biografia"**, botão de **Dica em 2 níveis (`?`)** (Nível 1: conceito; Nível 2: passo prático) e botão **"Reiniciar"**.
+  - Área central jogável ocupando ~80% da tela.
+- **Tela de Conclusão:** apresenta o conceito STEM aplicado, libera visualmente a animação de envio do novo cartão para o **ícone do SGBD** no topo e oferece navegação para a próxima personagem ou retorno ao mapa.
