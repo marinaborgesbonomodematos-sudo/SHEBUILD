@@ -1,0 +1,78 @@
+.map-page {
+  padding: 2rem 1.5rem;
+}
+
+.iso-map {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Plataformas usam a cor de superfície da era; o contorno do topo usa o destaque. */
+.ala {
+  --iso-color: var(--era-surface);
+}
+.ala .iso-top {
+  stroke: var(--era-accent);
+  stroke-opacity: 0.4;
+}
+
+/* ---------- Linha entre totens ---------- */
+.totem-link {
+  stroke: var(--border-subtle);
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+}
+.totem-link.is-lit {
+  stroke: var(--era-accent);
+  stroke-dasharray: none;
+}
+
+/* ---------- Totens e seus 3 estados ---------- */
+.totem {
+  cursor: pointer;
+  outline: none; /* o foco é mostrado no anel, abaixo */
+}
+
+.totem-ring {
+  stroke: var(--era-accent);
+  stroke-width: 2;
+  fill: none;
+  transition: stroke-width 0.2s ease;
+}
+
+/* Não visitado: contorno, apagado */
+.totem.is-unvisited .iso-top,
+.totem.is-unvisited .iso-left,
+.totem.is-unvisited .iso-right {
+  opacity: 0.4;
+}
+
+/* Biografia lida: preenchimento parcial + anel incompleto (≈ 3/4 da volta) */
+.totem.is-read .totem-ring {
+  fill: var(--era-glow);
+  stroke-dasharray: 42 57;
+}
+
+/* Concluído: sólido na cor da era + check */
+.totem.is-done .totem-ring {
+  fill: var(--era-accent);
+}
+.totem-check {
+  fill: none;
+  stroke: var(--bg-base);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Mouse por cima, foco do teclado ou personagem aberta: anel destacado */
+.totem:hover .totem-ring,
+.totem:focus-visible .totem-ring,
+.totem[aria-current='true'] .totem-ring {
+  stroke-width: 4;
+}
+.totem:focus-visible .totem-ring {
+  stroke: var(--text-primary);
+}

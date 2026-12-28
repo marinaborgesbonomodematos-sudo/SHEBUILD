@@ -6,7 +6,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
-      <Route path="/mapa" element={<MapPage />} />
+      <Route path="/mapa/:id?" element={<MapPage />} />
       {/* Qualquer endereço desconhecido volta para a landing */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

@@ -1,0 +1,41 @@
+.bio-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 20;
+  width: min(420px, 100%);
+  height: 100vh;
+  overflow-y: auto;
+  padding: 2.5rem 2rem;
+  background: var(--era-bg);
+  border-left: 3px solid var(--era-accent);
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.4);
+  text-align: left;
+  animation: drawer-in 0.3s ease-out;
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+.bio-period {
+  margin: 0;
+  color: var(--era-accent);
+}
+
+.bio-drawer h2 {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.bio-area {
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+}
+
+.bio-activity .mono {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}

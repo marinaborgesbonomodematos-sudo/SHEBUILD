@@ -1,0 +1,80 @@
+.map-hud {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0.75rem 1.5rem;
+  background: color-mix(in srgb, var(--bg-base) 92%, transparent);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(6px);
+}
+
+.hud-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.hud-home {
+  font-family: var(--font-title);
+  font-weight: 700;
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.hud-counter {
+  margin: 0;
+}
+
+.map-hud button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+
+.map-hud button:hover {
+  border-color: var(--text-muted);
+}
+
+.hud-vault {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hud-vault svg {
+  width: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.hud-filter {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.hud-filter button {
+  font-family: var(--font-mono);
+}
+
+.hud-filter button[aria-pressed='true'] {
+  background: var(--text-primary);
+  color: var(--bg-base);
+}
+
+.hud-eras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.hud-eras button {
+  font-size: 0.85rem;
+  border-top: 2px solid var(--era-accent);
+}

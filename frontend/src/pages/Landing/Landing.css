@@ -21,37 +21,11 @@
   font-size: 1.15rem;
 }
 
-.btn-primary {
-  display: inline-block;
-  padding: 0.9rem 1.8rem;
-  border: 1px solid var(--text-primary);
-  border-radius: 4px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.btn-primary:hover {
-  background: var(--text-primary);
-  color: var(--bg-base);
-}
-
 /* ---------- Torre isométrica ---------- */
 .iso-tower {
   width: 100%;
   max-width: 420px;
   justify-self: center;
-}
-
-/* As 3 faces usam a cor da era do <g data-era>; esquerda e direita mais escuras para dar volume. */
-.iso-top {
-  fill: var(--era-accent);
-}
-.iso-left {
-  fill: color-mix(in srgb, var(--era-accent) 70%, black);
-}
-.iso-right {
-  fill: color-mix(in srgb, var(--era-accent) 45%, black);
 }
 
 /* ---------- Guia de 3 passos ---------- */

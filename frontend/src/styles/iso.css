@@ -1,0 +1,12 @@
+/* Faces dos blocos isométricos (utils/iso.js).
+   A cor vem de --iso-color; sem ela, usa o destaque da era do <g data-era> mais próximo.
+   Esquerda e direita são mais escuras para dar volume. */
+.iso-top {
+  fill: var(--iso-color, var(--era-accent));
+}
+.iso-left {
+  fill: color-mix(in srgb, var(--iso-color, var(--era-accent)) 70%, black);
+}
+.iso-right {
+  fill: color-mix(in srgb, var(--iso-color, var(--era-accent)) 45%, black);
+}
