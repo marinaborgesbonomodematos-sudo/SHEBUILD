@@ -1,0 +1,125 @@
+.workbench {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.workbench button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Lacunas ---------- */
+.wb-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.wb-slot {
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--border-subtle);
+  border-radius: 4px;
+  background: var(--era-surface);
+}
+.wb-slot.is-active {
+  border: 1px solid var(--era-accent);
+}
+.wb-slot.is-locked {
+  border: 1px solid var(--era-accent);
+  background: var(--era-glow);
+}
+.wb-slot.has-error {
+  border-color: #f59e0b;
+}
+
+.wb-slot-title {
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  font-weight: 600;
+  background: none;
+  border: none;
+}
+.wb-slot-title:disabled {
+  cursor: default;
+}
+
+.wb-placed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-height: 2rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wb-chip {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.9rem;
+  border: 1px solid var(--era-accent);
+  border-radius: 999px;
+  background: var(--era-bg);
+}
+
+.wb-error {
+  margin: 0.4rem 0 0;
+  color: #f59e0b; /* âmbar, como pede a ficha da Émilie */
+  font-size: 0.9rem;
+}
+
+/* ---------- Opções ---------- */
+.wb-options h3 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.wb-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.wb-option {
+  padding: 0.7rem 1rem;
+  text-align: left;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background: var(--era-surface);
+}
+.wb-option:hover:not(:disabled) {
+  border-color: var(--era-accent);
+}
+.wb-option[aria-pressed='true'] {
+  border-color: var(--era-accent);
+  background: var(--era-glow);
+}
+.wb-option:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- Rodapé ---------- */
+.wb-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+.wb-footer p {
+  margin: 0;
+}
+.wb-notice {
+  flex-basis: 100%;
+  color: #f59e0b;
+}
+
+@media (max-width: 800px) {
+  .workbench {
+    grid-template-columns: 1fr;
+  }
+}

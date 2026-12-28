@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router'
 import { sourceLabel } from '../../data/labels.js'
+import { challengeConfigs } from '../../challenges/configs/index.js'
 import './BiographyDrawer.css'
 
 // Painel lateral com a biografia. O mapa continua visível atrás dele.
@@ -39,10 +41,15 @@ function BiographyDrawer({ character, onClose }) {
       <p className="bio-activity">
         <span className="mono">Atividade</span> {character.activity}
       </p>
-      {/* Etapa 4: este botão vai abrir o desafio */}
-      <button type="button" className="btn-primary" disabled>
-        Iniciar Atividade
-      </button>
+      {challengeConfigs[character.id] ? (
+        <Link className="btn-primary" to={`/desafio/${character.id}`}>
+          Iniciar Atividade
+        </Link>
+      ) : (
+        <button type="button" className="btn-primary" disabled>
+          Iniciar Atividade
+        </button>
+      )}
     </aside>
   )
 }
