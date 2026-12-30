@@ -3,9 +3,26 @@ export default {
   archetype: 'workbench',
   objective:
     'Alinhar as glosas e equações de Newton e Leibniz na margem do manuscrito até fechar um argumento sem contradição.',
+  briefing: {
+    summary: 'O manuscrito tem 3 lacunas. Cada uma aceita só um patch, que é uma anotação que completa o trecho.',
+    formulaOrRule:
+      'Coerência = lacunas certas ÷ 3. Com as 3 certas, ela chega a 100%.',
+    steps: [
+      'Escolha uma lacuna.',
+      'Clique no patch que combina com o assunto dela.',
+      'Clique em "Validar tradução".',
+      'Troque só o que for apontado: os acertos ficam guardados.',
+    ],
+    example:
+      'Com 2 lacunas certas e 1 errada, a coerência fica em 67%, e só a lacuna errada volta a ficar vazia.',
+  },
   validateLabel: 'Validar tradução',
   progressLabel: 'Coerência',
   progressAsPercent: true,
+  hints: [
+    'A margem precisa costurar a tradução com o argumento matemático sem deixar salto lógico.',
+    'Preencha a Lacuna 1 primeiro e confira se o patch da Lacuna 2 conversa com a mesma notação.',
+  ],
   slots: [
     {
       id: 'movimento',
@@ -16,7 +33,7 @@ export default {
         { id: 'atrito', label: 'Atrito nulo absoluto' },
         { id: 'massa-clima', label: 'Massa variável por clima' },
       ],
-      wrongMessage: 'Notação incompatível com o passo anterior',
+      wrongMessage: 'Inconsistência em Lacuna 1 (Definição de movimento): revise a compatibilidade com o trecho anterior.',
     },
     {
       id: 'calculo',
@@ -27,7 +44,7 @@ export default {
         { id: 'postulado', label: 'Postulado sem prova' },
         { id: 'mares', label: 'Tabela de marés fixas' },
       ],
-      wrongMessage: 'Notação incompatível com o passo anterior',
+      wrongMessage: 'Inconsistência em Lacuna 2 (Ponte com o cálculo): revise a compatibilidade com o trecho anterior.',
     },
     {
       id: 'fechamento',
@@ -38,7 +55,7 @@ export default {
         { id: 'citacao', label: 'Citação sem referência' },
         { id: 'resumo', label: 'Resumo moral' },
       ],
-      wrongMessage: 'Notação incompatível com o passo anterior',
+      wrongMessage: 'Inconsistência em Lacuna 3 (Fechamento crítico): revise a compatibilidade com o trecho anterior.',
     },
   ],
   concept:

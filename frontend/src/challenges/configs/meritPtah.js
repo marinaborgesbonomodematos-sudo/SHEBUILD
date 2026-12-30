@@ -2,12 +2,30 @@
 export default {
   archetype: 'workbench',
   objective:
-    'Montar 3 fórmulas de bancada com os reagentes e a ordem corretos antes que o mensageiro encerre o prazo.',
+    'Montar 3 fórmulas de bancada com os reagentes corretos antes que o mensageiro encerre o prazo.',
+  briefing: {
+    summary: 'Você está na bancada e precisa preparar 3 fórmulas. Cada uma leva exatamente 2 ingredientes.',
+    formulaOrRule:
+      'Fórmula certa = os 2 ingredientes corretos, sem nenhum a mais. A ordem não importa.',
+    steps: [
+      'Escolha uma fórmula da lista.',
+      'Clique em 2 das 4 opções.',
+      'Clique em "Selar dose" para conferir.',
+      'Se errar, leia o aviso e tente outro par: o que já foi selado continua valendo.',
+    ],
+    example:
+      'Se uma receita pedisse A + B e você colocasse só A, o aviso seria "Falta componente". Com A + C, seria "Conflito de base". Com A + B, em qualquer ordem, a dose é selada.',
+  },
   validateLabel: 'Selar dose',
   progressLabel: 'Doses seladas',
   maxPerSlot: 3, // a usuária coloca de 2 a 3 fichas por fórmula
-  timeLimit: 120, // TODO (Marina): tempo em segundos não definido na ficha
-  timeoutMessage: 'O mensageiro chegou e pede uma nova tentativa. As doses já seladas continuam valendo.',
+  timeLimit: 120, // segundos; a ordem dos ingredientes não importa
+  timeoutMessage:
+    'O mensageiro bateu à porta antes do fim da rodada. As doses já seladas continuam salvas — ajuste o ritmo e tente de novo.',
+  hints: [
+    'Cada fórmula pede um par compatível com a função do preparo; o que sobra na mesa é distração.',
+    'Comece pela Fórmula 1 e separe os dois itens que combinam com a base do papiro antes de selar.',
+  ],
   slots: [
     {
       id: 'unguento',

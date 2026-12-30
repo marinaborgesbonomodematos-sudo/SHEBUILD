@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import { playableCharacters } from '../../data/playableCharacters.js'
 import { collectibleCards } from '../../data/collectibleCards.js'
@@ -6,11 +6,15 @@ import { challengeConfigs } from '../../challenges/configs/index.js'
 import { archetypes } from '../../challenges/archetypes/index.js'
 import { useProgress } from '../../hooks/useProgress.js'
 import ChallengeShell from '../../components/ChallengeShell/ChallengeShell.jsx'
+import ChallengeGuide from '../../components/ChallengeGuide/ChallengeGuide.jsx'
 import './Challenge.css'
 
 function ChallengePage() {
   const { id } = useParams()
   const { progress, markCompleted } = useProgress()
+  const [started, setStarted] = useState(false) // false = tela de entrada com o guia
+  const [guideOpen, setGuideOpen] = useState(false)
+  const guideRef = useRef(null)
   const [attempt, setAttempt] = useState(0) // mudar a "key" do motor o recria do zero = Reiniciar
   const [timed, setTimed] = useState(true)
   const [result, setResult] = useState(null) // preenchido ao vencer
@@ -30,6 +34,11 @@ function ChallengePage() {
     markCompleted(id)
   }
 
+  function openGuide() {
+    guideRef.current.showModal()
+    setGuideOpen(true)
+  }
+
   function restart() {
     setResult(null)
     setAttempt((a) => a + 1)
@@ -42,6 +51,7 @@ function ChallengePage() {
       timed={timed}
       onToggleTimed={() => setTimed((t) => !t)}
       onRestart={restart}
+      onOpenGuide={started && !result ? openGuide : undefined}
     >
       {result ? (
         <section className="challenge-complete" aria-live="polite">
@@ -61,9 +71,31 @@ function ChallengePage() {
             </Link>
           </div>
         </section>
+      ) : started ? (
+        // O motor continua montado atrás do guia: nada se perde, e o relógio pausa.
+        <Engine key={attempt} config={config} timed={timed && !guideOpen} onComplete={handleComplete} />
       ) : (
-        <Engine key={attempt} config={config} timed={timed} onComplete={handleComplete} />
+        <section className="guide-card">
+          <h2>Antes de começar</h2>
+          <ChallengeGuide briefing={config.briefing} />
+          <button type="button" className="btn-primary" onClick={() => setStarted(true)}>
+            Começar desafio
+          </button>
+        </section>
       )}
+
+      <dialog
+        ref={guideRef}
+        className="guide-dialog"
+        aria-labelledby="guide-title"
+        onClose={() => setGuideOpen(false)}
+      >
+        <h2 id="guide-title">Como resolver</h2>
+        <ChallengeGuide briefing={config.briefing} />
+        <button type="button" className="btn-primary" onClick={() => guideRef.current.close()}>
+          Voltar ao desafio
+        </button>
+      </dialog>
     </ChallengeShell>
   )
 }

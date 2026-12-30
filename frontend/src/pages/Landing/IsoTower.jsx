@@ -1,5 +1,6 @@
 import { eras } from '../../data/eras.js'
-import { isoBox, toPoints, viewBoxOf } from '../../utils/iso.js'
+import IsoBlock from '../../components/IsoBlock/IsoBlock.jsx'
+import { isoBox, viewBoxOf } from '../../utils/iso.js'
 
 const HEIGHT = 40 // altura (espessura) de cada patamar
 
@@ -18,9 +19,7 @@ function IsoTower() {
     <svg className="iso-tower" viewBox={viewBox} aria-hidden="true">
       {tower.map(({ era, faces }) => (
         <g key={era} data-era={era}>
-          <polygon className="iso-left" points={toPoints(faces.left)} />
-          <polygon className="iso-right" points={toPoints(faces.right)} />
-          <polygon className="iso-top" points={toPoints(faces.top)} />
+          <IsoBlock box={faces} />
         </g>
       ))}
     </svg>

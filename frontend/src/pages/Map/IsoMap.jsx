@@ -3,6 +3,7 @@ import { eras } from '../../data/eras.js'
 import { playableCharacters } from '../../data/playableCharacters.js'
 import { totemStateLabel } from '../../data/labels.js'
 import { totemState } from '../../hooks/useProgress.js'
+import IsoBlock from '../../components/IsoBlock/IsoBlock.jsx'
 import { isoBox, project, toPoints, viewBoxOf } from '../../utils/iso.js'
 
 const ALA_SIZE = 180 // lado da plataforma de cada ala
@@ -46,16 +47,6 @@ const viewBox = viewBoxOf(
 
 // Desenho de trás para frente: o que vem depois no SVG fica na frente.
 const backToFront = [...alas].reverse()
-
-function IsoBlock({ box }) {
-  return (
-    <>
-      <polygon className="iso-left" points={toPoints(box.left)} />
-      <polygon className="iso-right" points={toPoints(box.right)} />
-      <polygon className="iso-top" points={toPoints(box.top)} />
-    </>
-  )
-}
 
 // progress: { visited, completed } | filter: 'all' ou letra STEM | selectedId: personagem aberta
 function IsoMap({ progress, filter, selectedId }) {

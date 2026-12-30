@@ -2,12 +2,30 @@
 export default {
   archetype: 'workbench',
   objective: 'Reconstruir a leitura da fissão nuclear e restaurar a atribuição de autoria omitida no relatório final.',
+  briefing: {
+    summary: 'O relatório publicado não bate com o caderno de medições. Corrija as 3 linhas marcadas.',
+    formulaOrRule:
+      'DIVERGENTE = a informação está errada. OMITIDO = a informação foi apagada. Cada linha aceita 1 evidência.',
+    steps: [
+      'Escolha uma linha marcada.',
+      'Clique na evidência que a corrige.',
+      'Clique em "Aplicar diff".',
+      'Refaça só as linhas com aviso: os acertos ficam guardados.',
+    ],
+    example:
+      'Se o caderno diz "3 amostras" e o relatório diz "5 amostras", a linha é DIVERGENTE. Se o relatório nem cita as amostras, é OMITIDO.',
+  },
   validateLabel: 'Aplicar diff',
   progressLabel: 'Pontos do diff corrigidos',
+  hints: [
+    'Separe o que é leitura errada do experimento do que é apagamento deliberado de quem participou.',
+    'Feche as linhas 1 e 2 pelo resultado/modelo da fissão e só então ajuste a linha 3 para restaurar a autoria.',
+  ],
   slots: [
     {
       id: 'resultado',
-      label: '[DIVERGENTE] Linha 1 (Resultado experimental)',
+      tag: 'DIVERGENTE',
+      label: 'Linha 1 (Resultado experimental)',
       answer: ['bario'],
       options: [
         { id: 'bario', label: 'Bário detectado no resíduo' },
@@ -18,7 +36,8 @@ export default {
     },
     {
       id: 'modelo',
-      label: '[DIVERGENTE] Linha 2 (Modelo teórico)',
+      tag: 'DIVERGENTE',
+      label: 'Linha 2 (Modelo teórico)',
       answer: ['divisao'],
       options: [
         { id: 'divisao', label: 'Divisão do núcleo com liberação de energia' },
@@ -29,7 +48,8 @@ export default {
     },
     {
       id: 'atribuicao',
-      label: '[OMITIDO] Linha 3 (Atribuição)',
+      tag: 'OMITIDO',
+      label: 'Linha 3 (Atribuição)',
       answer: ['coautoria'],
       options: [
         { id: 'coautoria', label: 'Coautoria / contribuição decisiva de Lise Meitner' },

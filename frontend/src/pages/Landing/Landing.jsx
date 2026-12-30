@@ -12,6 +12,11 @@ function Landing() {
 
   return (
     <>
+      <nav className="landing-nav" aria-label="Principal">
+        <Link to="/mapa">Mapa</Link>
+        <Link to="/pitch">Pitch</Link>
+      </nav>
+
       <main>
         <section className="hero">
           <div className="hero-text">

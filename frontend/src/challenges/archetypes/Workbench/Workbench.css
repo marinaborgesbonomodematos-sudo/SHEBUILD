@@ -42,6 +42,10 @@
   background: none;
   border: none;
 }
+.wb-tag {
+  color: var(--era-accent);
+  font-size: 0.85em;
+}
 .wb-slot-title:disabled {
   cursor: default;
 }

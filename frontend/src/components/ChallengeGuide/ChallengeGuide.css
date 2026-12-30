@@ -1,0 +1,46 @@
+.guide {
+  text-align: left;
+}
+
+.guide h3 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1rem;
+  color: var(--era-accent);
+}
+
+.guide p,
+.guide ol {
+  margin: 0;
+}
+
+.guide-rule {
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid var(--era-accent);
+  background: var(--era-bg);
+}
+
+/* Card da tela de entrada e janela do guia */
+.guide-card,
+.guide-dialog {
+  width: min(680px, 94vw);
+  margin: auto;
+  padding: 1.5rem 2rem 2rem;
+  color: var(--text-primary);
+  background: var(--era-surface);
+  border: 1px solid var(--era-accent);
+  border-radius: 6px;
+}
+.guide-card {
+  width: 100%;
+  max-width: 680px;
+}
+.guide-card .btn-primary,
+.guide-dialog .btn-primary {
+  margin-top: 1.5rem;
+}
+.guide-dialog {
+  max-height: 88vh;
+}
+.guide-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}

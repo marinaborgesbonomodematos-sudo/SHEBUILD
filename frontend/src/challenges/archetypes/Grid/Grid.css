@@ -1,0 +1,49 @@
+.grid-game {
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.grid-board {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.grid-cell {
+  aspect-ratio: 1;
+  font-size: 1.6rem;
+  color: var(--text-primary);
+  background: var(--era-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.grid-cell:hover {
+  border-color: var(--era-accent);
+}
+.grid-cell.is-player {
+  color: var(--bg-base);
+  background: var(--era-accent);
+}
+.grid-cell.is-wall {
+  background: repeating-linear-gradient(45deg, var(--bg-base) 0 6px, var(--era-surface) 6px 12px);
+}
+.grid-cell.is-guard {
+  background: var(--era-secondary);
+}
+.grid-cell.is-trail {
+  background: var(--era-glow);
+}
+.grid-cell.is-exit {
+  border: 2px dashed var(--era-accent);
+}
+
+.grid-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  padding: 0;
+  color: var(--text-muted);
+  list-style: none;
+}

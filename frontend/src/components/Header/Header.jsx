@@ -41,6 +41,8 @@ function Header({ completedCount, unlockedCount, total, filter, onFilter, onOpen
             </button>
           ))}
         </div>
+
+        <Link to="/pitch">Pitch</Link>
       </div>
 
       <nav className="hud-eras" aria-label="Ir para a era">

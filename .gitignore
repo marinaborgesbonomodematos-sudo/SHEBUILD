@@ -4,8 +4,9 @@ CLAUDE.md
 # Dependências instaladas pelo npm (recriadas com "npm install")
 node_modules/
 
-# Build gerado (recriado com "npm run build")
+# Build gerado (recriado com "npm run build") e o pacote enviado para a VPS
 dist/
+*.tgz
 
 # Variáveis de ambiente e segredos
 .env

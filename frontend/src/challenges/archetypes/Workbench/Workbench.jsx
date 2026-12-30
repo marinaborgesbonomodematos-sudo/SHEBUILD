@@ -106,6 +106,7 @@ function Workbench({ config, timed, onComplete }) {
                 aria-pressed={slot.id === activeId}
                 disabled={isLocked}
               >
+                {slot.tag && <span className="wb-tag mono">[{slot.tag}] </span>}
                 {slot.label} {isLocked && <span aria-label="correta">✓</span>}
               </button>
               <ul className="wb-placed">

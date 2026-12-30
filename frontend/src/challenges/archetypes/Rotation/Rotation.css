@@ -1,0 +1,36 @@
+.rotation {
+  text-align: center;
+}
+
+.rot-scene {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto 1.5rem;
+}
+
+.rot-platform {
+  --iso-color: var(--era-surface);
+}
+.rot-arrow {
+  fill: var(--era-accent);
+}
+.rot-target {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.rot-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.rot-message {
+  min-height: 1.6em;
+  color: #f59e0b;
+}
